@@ -244,19 +244,19 @@ details.acc .body{padding:0 0 16px;color:var(--sub);display:flex;flex-direction:
 .works > a{padding:18px;border-radius:var(--r);text-decoration:none;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg2)}
 .works b{font-size:17px}.works span{font-size:13px;color:var(--sub)}
 /* menu plein écran (B) */
-.fs{position:absolute;inset:0;background:#15120F;color:#F2ECE2;overflow:auto;animation:fade .25s}
+.fs{position:absolute;inset:0;background:#FBF8F3;color:#1C1A17;overflow:auto;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
 .fs .wrap{padding-top:18px;padding-bottom:40px}
 .fs .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .fs .big{display:grid;gap:4px}
-.fs .big > div{border-top:1px solid rgba(255,255,255,.12);padding:14px 0}
-.fs .big > div > a{font-size:clamp(34px,6cqi,60px);font-weight:800;letter-spacing:-.035em;text-decoration:none;line-height:1.05;display:inline-block}
-.fs .big > div > a:hover{color:#F2B35B}
+.fs .big > div{border-top:1px solid #EAE5DC;padding:12px 0}
+.fs .big > div > a{font-size:clamp(22px,3.2cqi,30px);font-weight:700;letter-spacing:-.02em;text-decoration:none;line-height:1.15;display:inline-block}
+.fs .big > div > a:hover{color:var(--accent)}
 .fs .subs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px}
-.fs .subs a{color:#B8AFA2;text-decoration:none}.fs .subs a:hover{color:#fff}
-.fs .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#B8AFA2}
+.fs .subs a{color:#6B665E;text-decoration:none}.fs .subs a:hover{color:var(--accent)}
+.fs .foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:#6B665E}
 .fs .foot a{text-decoration:none}
-.fs .search{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;margin-bottom:20px;color:#B8AFA2;width:100%;background:transparent;font-size:16px}
+.fs .search{display:flex;gap:10px;align-items:center;border:1px solid #EAE5DC;border-radius:14px;padding:12px 14px;margin-bottom:18px;color:#6B665E;width:100%;background:#fff;font-size:15px}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;display:none}.ov.open{display:block}
 .ov .scrim{position:absolute;inset:0;background:rgba(10,8,6,.45);animation:fade .2s}
@@ -424,7 +424,7 @@ const isEE=()=>['ee-avant','ee-pendant'].includes(st.season);
 /* ================= ÉTAT ================= */
 const st={tab:'A',page:'home',season:AUTO,view:'mobile',lang:(navigator.language||'fr').slice(0,2),mega:null,ov:null,q:'',ev:'all',profile:'jeunes',week:0,country:null,chantLang:'Tous',playing:{},bannerClosed:false,anchor:null};
 if(!LANG_BANNER[st.lang])st.lang='fr';
-try{const h=new URLSearchParams(location.hash.slice(1));for(const k of ['tab','page','season','view','lang'])if(h.get(k))st[k]=h.get(k);}catch(e){}
+try{const h=new URLSearchParams(location.hash.slice(1));for(const k of ['tab','page','season','view','lang','ov'])if(h.get(k))st[k]=h.get(k);}catch(e){}
 const save=()=>{const h=new URLSearchParams();for(const k of ['tab','page','season','view','lang'])h.set(k,st[k]);history.replaceState(null,'','#'+h);};
 
 /* ================= OUTILS ================= */
@@ -550,7 +550,7 @@ const NAVB=[['venir','Venir',[['Jeunes (18-35)','page:jeunes'],['Jeunes mineurs 
 
 /* ================= OVERLAYS ================= */
 function overlay(){const ov=document.getElementById('ov');ov.className='ov'+(st.ov?' open':'');if(!st.ov){ov.innerHTML='';return;}
- if(st.ov==='fs'){ov.innerHTML=`<div class="fs"><div class="wrap"><div class="top"><span class="logo" style="color:#fff">Taizé</span><button class="iconbtn" data-close style="color:#fff">${I.x} Fermer</button></div><button class="search" data-ov="search">${I.search} Une page, un chant, une rubrique…</button><div class="big">${NAVB.map(([p,t,s])=>`<div><a ${L('page:'+p)}>${t}</a><div class="subs">${s.map(([a,b])=>`<a ${L(b)}>${a}</a>`).join('')}</div></div>`).join('')}</div><div class="foot">${[...UTIL,...MORE].map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</div><div class="foot"><span>+33 (0)3 85 50 30 02 · rencontres@taize.fr</span>${SOCIAL.map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</div></div></div>`;}
+ if(st.ov==='fs'){ov.innerHTML=`<div class="fs"><div class="wrap"><div class="top"><span class="logo">Taizé</span><button class="iconbtn" data-close>${I.x} Fermer</button></div><button class="search" data-ov="search">${I.search} Une page, un chant, une rubrique…</button><div class="big">${NAVB.map(([p,t,s])=>`<div><a ${L('page:'+p)}>${t}</a><div class="subs">${s.map(([a,b])=>`<a ${L(b)}>${a}</a>`).join('')}</div></div>`).join('')}</div><div class="foot">${[...UTIL,...MORE].map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</div><div class="foot"><span>+33 (0)3 85 50 30 02 · rencontres@taize.fr</span>${SOCIAL.map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</div></div></div>`;}
  else if(st.ov==='drawer'){ov.innerHTML=`<div class="scrim" data-close></div><aside class="drawer"><div class="top"><span class="logo">Taizé</span><button class="iconbtn" data-close aria-label="Fermer">${I.x}</button></div>${MENU.map(n=>`<details><summary>${n.t}</summary><a class="g" ${L(n.u)}>Voir la page</a>${n.g.map(([t,u,s])=>`<a class="g" ${L(u)}>${t}</a>${s.map(([a,b])=>`<a ${L(b)}>${a}</a>`).join('')}`).join('')}</details>`).join('')}<details><summary>Pratique</summary>${UTIL.map(([t,u])=>`<a class="g" ${L(u)}>${t}</a>`).join('')}</details><a class="btn" ${L(REG)}>S’inscrire</a></aside>`;}
  else if(st.ov==='search'){ov.innerHTML=`<div class="scrim" data-close></div><div class="searchbox"><div class="in">${I.search}<input id="q" placeholder="Une page, un chant, une rubrique…" value="${st.q}" autocomplete="off"><button class="iconbtn" data-close>${I.x}</button></div><div class="res" id="res"></div></div>`;const q=document.getElementById('q');q.focus();q.oninput=e=>{st.q=e.target.value;results();};results();}
  else if(st.ov==='lang'){ov.innerHTML=`<div class="scrim" data-close style="background:transparent"></div><div class="langmenu">${LANGS.map(t=>`<button data-toast="Prototype : seule la version française est incluse">${t}</button>`).join('')}</div>`;}}
