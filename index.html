@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>taize.fr · 5 directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=EB+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYPE jetable — ne touche pas taize.fr. Photos et textes © Taizé, chargés depuis www.taize.fr. */
+:root{--c-bg:#ECEAE6;--c-ink:#1F1D1A;--c-sub:#6B665E;--c-line:#D8D4CC;--c-card:#FBFAF8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--c-bg);color:var(--c-ink);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:110px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+img{display:block}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:50;background:var(--c-bg);border-bottom:1px solid var(--c-line);display:flex;align-items:center;gap:16px;padding:10px 16px}
+.topbar .brand{font-weight:700}
+.topbar .brand small{font-weight:400;color:var(--c-sub);margin-left:6px}
+.tabs{display:flex;gap:4px;margin-left:auto;background:#fff;border:1px solid var(--c-line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:transparent;padding:6px 14px;border-radius:8px;color:var(--c-sub);font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--c-ink);color:#fff}
+.stage{display:flex;justify-content:center;padding:24px 16px}
+.stage.desktop{padding:0}
+.frame{width:100%;position:relative;background:#fff}
+.scroller{width:100%}
+.stage.mobile .frame{width:390px;height:800px;border-radius:38px;border:10px solid #1F1D1A;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden;transform:translateZ(0)}
+.stage.mobile .scroller{height:100%;overflow:auto;scrollbar-width:none}
+.stage.mobile .scroller::-webkit-scrollbar{display:none}
+.bar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 16px);bottom:14px;z-index:60;background:#1F1D1A;color:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.bar label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#B9B3A8;text-transform:uppercase;letter-spacing:.06em}
+.bar select{background:#2E2B27;color:#fff;border:1px solid #47423B;border-radius:8px;padding:6px 8px;font:13px Inter,sans-serif;max-width:230px}
+.seg{display:flex;background:#2E2B27;border:1px solid #47423B;border-radius:8px;padding:2px;overflow-x:auto}
+.seg button{border:0;background:transparent;color:#CFC9BE;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#1F1D1A}
+@media (max-width:760px){.bar{padding:8px;gap:8px}.bar select{max-width:150px}}
+
+/* ===== SITE: shared blocks ===== */
+.site{container-type:inline-size;position:relative;min-height:100%;
+  --bg:#fff;--bg2:#F6F3EE;--bg3:#EEE9E1;--ink:#1A1715;--sub:#5F5A52;--mute:#8A847A;--line:#E6E1D8;--accent:#E0612B;--accent-ink:#fff;--accent-soft:#FCE7DC;
+  --r:14px;--hfont:Inter,system-ui,sans-serif;--bfont:Inter,system-ui,sans-serif;--hweight:800;--htrack:-.03em;
+  background:var(--bg);color:var(--ink);font-family:var(--bfont)}
+.site h1,.site h2,.site h3{font-family:var(--hfont);font-weight:var(--hweight);letter-spacing:var(--htrack);margin:0;line-height:1.05}
+.site p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.ico{width:20px;height:20px;flex:none}
+.ico.sm{width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;font-size:15px;transition:transform .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.muted{color:var(--sub)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.sec{padding:64px 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(28px,5cqi,44px)}
+.sec-h a{font-size:14px;color:var(--sub);white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:4px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail > *{flex:0 0 78%;scroll-snap-align:start}
+@container (min-width:800px){ .rail > *{flex:0 0 calc((100% - 28px)/3)} }
+.card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.card .ph{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+.card:hover img{transform:scale(1.03)}
+.card h3{font-size:21px;line-height:1.15}
+.card p{color:var(--sub);font-size:14.5px;margin-top:4px}
+.card .tag{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.split{display:grid;gap:28px;align-items:center}
+@container (min-width:820px){ .split{grid-template-columns:1.1fr 1fr} }
+.split > img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{font-family:'EB Garamond',Georgia,serif;font-size:27px;font-weight:600;text-decoration:none;letter-spacing:-.01em;line-height:1}
+.nav{display:none;gap:24px;font-size:15px}
+.nav a{text-decoration:none;opacity:.75}
+.nav a.on,.nav a:hover{opacity:1}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.iconbtn{border:0;background:transparent;padding:9px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.iconbtn:hover{background:rgba(127,127,127,.12)}
+.hdr .cta{display:none;margin-left:6px}
+@container (min-width:920px){ .nav{display:flex} .hdr .cta{display:inline-flex} .hdr .burger{display:none} }
+.langbanner{background:var(--bg3);font-size:14px;color:var(--ink)}
+.langbanner .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.langbanner a{font-weight:600}
+.langbanner button{margin-left:auto;border:0;background:transparent;display:flex}
+.count{display:flex;gap:8px}
+.count div{min-width:66px;text-align:center;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.count b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;font-family:var(--hfont);font-weight:var(--hweight)}
+.count small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.player{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#111;color:#fff;cursor:pointer}
+.player img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .3s}
+.player .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.player .pl span{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.player:hover .pl span{transform:scale(1.06)}
+.player .live{position:absolute;left:12px;top:12px;background:#D92D20;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.04em;display:flex;gap:6px;align-items:center}
+.player .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+.player .cap{position:absolute;left:14px;bottom:12px;right:14px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6);display:flex;justify-content:space-between;gap:8px}
+.player.playing img{opacity:.92}
+.player.playing .pl{display:none}
+.player .eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.player.playing .eq{display:flex}
+.eq i{width:3px;background:#fff;border-radius:2px;animation:eq 1s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+@keyframes blink{50%{opacity:.3}}
+.facts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@container (min-width:820px){ .facts{grid-template-columns:repeat(4,1fr)} }
+.fact{padding:16px;border-radius:var(--r);background:var(--bg2);display:flex;flex-direction:column;gap:8px}
+.fact b{font-size:16px;font-family:var(--hfont);font-weight:var(--hweight);letter-spacing:var(--htrack);line-height:1.15}
+.fact span{font-size:13.5px;color:var(--sub)}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.week{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;min-width:132px;color:var(--ink)}
+.week b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.week small{color:var(--sub);font-size:12px;display:block}
+.week .busy{color:#9A6100;font-weight:600}
+.week[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.summary{margin-top:14px;padding:16px;border-radius:var(--r);background:var(--bg2);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.field{display:flex;flex-direction:column;gap:6px;max-width:380px}
+.field label{font-size:13px;font-weight:600}
+.field select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:15px var(--bfont);background:var(--bg);color:var(--ink)}
+.calc{margin-top:16px}
+.calc .big{font-family:var(--hfont);font-weight:var(--hweight);letter-spacing:var(--htrack);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-child{border-bottom:1px solid var(--line)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600;font-size:17px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:'+';font-weight:300;font-size:24px;color:var(--sub);transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc .body{padding:0 0 18px;color:var(--sub);font-size:15px;max-width:680px}
+.paths{display:grid;gap:14px}
+@container (min-width:820px){ .paths{grid-template-columns:1fr 1fr} }
+.path{border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg2)}
+.path h3{font-size:24px}
+.path .btn{align-self:flex-start;margin-top:auto}
+.cites{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@container (min-width:820px){ .cites{grid-template-columns:repeat(3,1fr)} }
+.cite{padding:18px;border-radius:var(--r);background:var(--bg2);display:flex;flex-direction:column;gap:6px;min-height:130px}
+.cite .n{font-size:12px;font-weight:700;color:var(--accent)}
+.cite b{font-family:var(--hfont);font-weight:var(--hweight);letter-spacing:var(--htrack);font-size:19px;line-height:1.1}
+.cite span{font-size:13.5px;color:var(--sub)}
+.prog > div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.prog > div.now{background:var(--accent-soft);margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:12px;border-top-color:transparent}
+.sticky-cta{position:sticky;bottom:0;z-index:15;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px}
+.sticky-cta .btn{flex:1}
+@container (min-width:920px){ .sticky-cta{display:none} }
+.ftr{background:var(--bg2);padding:48px 0 40px;font-size:14px;color:var(--sub)}
+.ftr .cols{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+@container (min-width:820px){ .ftr .cols{grid-template-columns:repeat(4,1fr)} }
+.ftr b{display:block;color:var(--ink);margin-bottom:8px}
+.ftr a{display:block;text-decoration:none;padding:3px 0}
+.ftr .base{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* Overlays */
+.ov{position:fixed;inset:0;z-index:40;display:none}
+.ov.open{display:block}
+.ov .scrim{position:absolute;inset:0;background:rgba(10,8,6,.45);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);color:var(--ink);padding:18px 22px;overflow:auto;animation:slide .25s ease}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer .grp{padding:14px 0;border-top:1px solid var(--line)}
+.drawer .grp b{display:block;font-family:var(--hfont);font-weight:var(--hweight);letter-spacing:var(--htrack);font-size:22px;margin-bottom:6px}
+.drawer .grp a{display:block;padding:6px 0;text-decoration:none;color:var(--sub);font-size:15.5px}
+.drawer .btn{width:100%;margin-top:14px}
+.searchbox{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;animation:up .2s}
+.searchbox .in{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.searchbox input{flex:1;border:0;outline:0;font:17px var(--bfont);background:transparent;color:var(--ink)}
+.searchbox .res{max-height:380px;overflow:auto;padding:6px}
+.searchbox .r{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;text-decoration:none}
+.searchbox .r:hover{background:var(--bg2)}
+.searchbox .r small{display:block;color:var(--mute);font-size:12px}
+.searchbox .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 10px 4px}
+.searchbox .empty{padding:26px 16px;text-align:center;color:var(--sub)}
+.langmenu{position:absolute;right:16px;top:64px;width:240px;max-height:70%;overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:6px;animation:up .15s}
+.langmenu button{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:10px;font-size:15px;text-align:left}
+.langmenu button:hover{background:var(--bg2)}
+.langmenu button small{color:var(--mute)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#1F1D1A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:45;animation:up .2s;white-space:nowrap}
+.stage.desktop .toast{position:fixed;bottom:120px}
+.story{position:absolute;inset:0;background:#000;color:#fff;animation:fade .2s;display:flex;align-items:center;justify-content:center}
+.story .inner{position:relative;width:100%;height:100%;max-width:440px;overflow:hidden}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
+.story .bars{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:4px;z-index:2}
+.story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.story .bars i b{display:block;height:100%;background:#fff;width:0}
+.story .bars i.done b{width:100%}
+.story .bars i.cur b{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.story .head{position:absolute;top:22px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:3;font-weight:600;font-size:14px}
+.story .txt{position:absolute;left:18px;right:18px;bottom:26px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.story .txt h3{font-size:36px;line-height:1;font-family:'Instrument Serif',serif;font-weight:400}
+.story .txt p{font-size:15px;opacity:.9}
+.story .txt .btn{background:#fff;color:#111;align-self:flex-start}
+.story .tap{position:absolute;top:60px;bottom:140px;width:45%;z-index:2;border:0;background:transparent}
+.story .tap.l{left:0}.story .tap.r{right:0}
+
+/* ===== 1 · RENCONTRE ===== */
+.site[data-dir=rencontre] .hdr{position:absolute;left:0;right:0;top:auto;background:transparent;border:0;color:#fff}
+.site[data-dir=rencontre] .hdr.solid{position:sticky;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.r-hero{position:relative;min-height:720px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#222}
+.r-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.r-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(12,8,5,.35),rgba(12,8,5,.1) 30%,rgba(12,8,5,.72))}
+.r-hero .wrap{position:relative;z-index:2;padding-bottom:40px;width:100%}
+.r-hero .eyebrow{color:#FFD7C2}
+.r-hero h1{font-size:clamp(44px,11cqi,96px);line-height:.95;margin:12px 0 14px;max-width:900px}
+.r-hero .lead{font-size:18px;max-width:560px;opacity:.92}
+.r-hero .actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.r-hero .count{margin-top:22px}
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg);padding:16px 0}
+.marquee .t{display:flex;gap:36px;width:max-content;animation:mq 40s linear infinite;font-weight:800;letter-spacing:-.03em;font-size:28px}
+.marquee .t span{display:flex;align-items:center;gap:36px}
+.marquee .t span::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.r-band{background:var(--ink);color:#fff;border-radius:28px;overflow:hidden;display:grid}
+@container (min-width:820px){ .r-band{grid-template-columns:1fr 1fr} }
+.r-band img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.r-band .t{padding:32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.r-band h2{font-size:clamp(30px,5cqi,48px)}
+
+/* ===== 2 · LUMIÈRE ===== */
+.site[data-dir=lumiere]{--bg:#110E0B;--bg2:#1B1713;--bg3:#25201A;--ink:#F3ECE1;--sub:#B8AD9D;--mute:#8C8274;--line:#2E2821;--accent:#F2B35B;--accent-ink:#1B1309;--accent-soft:#2E2416;--hfont:'Fraunces',Georgia,serif;--hweight:300;--htrack:-.02em;--r:18px}
+.site[data-dir=lumiere] .hdr{background:rgba(17,14,11,.85);backdrop-filter:blur(10px)}
+.site[data-dir=lumiere] h1 em,.site[data-dir=lumiere] h2 em{font-style:italic;color:var(--accent)}
+.arch{border-radius:999px 999px 18px 18px!important;overflow:hidden}
+.l-hero{padding:40px 0 64px;position:relative;overflow:hidden}
+.l-hero::before{content:'';position:absolute;width:620px;height:620px;left:50%;top:-120px;transform:translateX(-10%);background:radial-gradient(circle,rgba(242,179,91,.22),rgba(242,179,91,0) 65%);pointer-events:none}
+.l-hero .g{display:grid;gap:36px;align-items:center;position:relative}
+.l-hero .g > *{min-width:0}
+@container (min-width:860px){ .l-hero .g{grid-template-columns:1.15fr .85fr} }
+.l-hero h1{font-size:clamp(44px,9cqi,92px);line-height:.98}
+.l-hero .lead{font-size:18px;color:var(--sub);max-width:520px;margin-top:18px}
+.l-hero .actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.l-hero .pic{position:relative;max-width:420px;justify-self:center;width:100%}
+.l-hero .pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.l-hero .pic .badge{position:absolute;left:-8px;bottom:28px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);color:var(--accent)}
+.l-hero .pic .badge div{color:var(--ink)}
+.l-hero .count div{background:var(--bg2);border:1px solid var(--line)}
+.l-next{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);max-width:100%;margin-bottom:22px;font-size:14px;width:fit-content}
+.l-next .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(242,179,91,.15);animation:blink 2s infinite}
+.l-times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.l-times div{padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.l-times div.on{border-color:var(--accent)}
+.l-times b{display:block;font-family:var(--hfont);font-size:28px;font-weight:300;font-variant-numeric:tabular-nums}
+.l-times span{font-size:13px;color:var(--sub)}
+.candle{display:grid;gap:28px;align-items:center;padding:36px;border-radius:28px;background:var(--bg2);border:1px solid var(--line);position:relative;overflow:hidden}
+@container (min-width:820px){ .candle{grid-template-columns:auto 1fr} }
+.flame{width:120px;height:200px;position:relative;margin:0 auto}
+.flame .wax{position:absolute;bottom:0;left:38px;width:44px;height:110px;border-radius:6px 6px 4px 4px;background:linear-gradient(#EDE3D2,#CDBFA8)}
+.flame .wick{position:absolute;bottom:110px;left:59px;width:2px;height:10px;background:#3A3027}
+.flame .f{position:absolute;bottom:116px;left:46px;width:28px;height:52px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#FFF6D6 0 20%,#FFC55A 45%,rgba(255,120,30,0) 75%);opacity:0;transform:scale(.4);transition:all .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.flame .halo{position:absolute;left:-40px;top:-20px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,90,.35),rgba(255,197,90,0) 60%);opacity:0;transition:opacity .8s}
+.candle.lit .flame .f{opacity:1;transform:scale(1);animation:flick 2.2s infinite ease-in-out}
+.candle.lit .flame .halo{opacity:1}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.06,.96) rotate(1.5deg)}}
+.site[data-dir=lumiere] .card img{aspect-ratio:3/4}
+.site[data-dir=lumiere] .card .ph{border-radius:999px 999px 18px 18px}
+.site[data-dir=lumiere] .fact,.site[data-dir=lumiere] .path,.site[data-dir=lumiere] .cite{border:1px solid var(--line)}
+.site[data-dir=lumiere] .week{background:var(--bg2)}
+.site[data-dir=lumiere] .week[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.site[data-dir=lumiere] .ftr{background:#0B0907}
+
+/* ===== 3 · MOSAÏQUE ===== */
+.site[data-dir=mosaique]{--bg:#F5EFE4;--bg2:#ECE3D3;--bg3:#E3D8C4;--ink:#1B1A2E;--sub:#55536A;--mute:#86839A;--line:#DED3C0;--accent:#C2502A;--accent-soft:#F6DCCF;--hfont:'Bricolage Grotesque',Inter,sans-serif;--hweight:800;--htrack:-.035em;--r:22px;--blue:#1D3A6B;--terra:#C2502A;--ochre:#E3A43B;--teal:#2F7F7A;--rose:#E9B8A6}
+.site[data-dir=mosaique] .hdr{background:var(--bg);border:0}
+.bento{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;padding:12px 0 56px}
+@container (min-width:860px){ .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto)} }
+.tile{border-radius:var(--r);padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:170px;transition:transform .2s}
+a.tile:hover{transform:translateY(-2px)}
+.tile.w2{grid-column:span 2}
+.tile.h2{grid-row:span 2;min-height:420px}
+.tile.img{color:#fff;justify-content:flex-end}
+.tile.img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.img::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.68))}
+.tile.img > *:not(img){position:relative;z-index:1}
+.tile h2{font-size:clamp(34px,6cqi,64px);line-height:.95}
+.tile h3{font-size:24px;line-height:1.02}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.tile .big{font-family:var(--hfont);font-weight:800;letter-spacing:-.04em;font-size:72px;line-height:.9;font-variant-numeric:tabular-nums}
+.tile .go2{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.t-blue{background:var(--blue);color:#F5EFE4}.t-terra{background:var(--terra);color:#fff}.t-ochre{background:var(--ochre);color:#1B1A2E}.t-teal{background:var(--teal);color:#fff}.t-cream{background:#fff;color:var(--ink)}.t-rose{background:var(--rose);color:#1B1A2E}
+.weave{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;opacity:.25}
+.mini-player{display:flex;align-items:center;gap:12px;margin-top:auto}
+.mini-player button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1B1A2E;display:flex;align-items:center;justify-content:center;flex:none}
+.mini-player .bar2{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.mini-player .bar2 i{display:block;height:100%;width:0;background:#fff}
+.mini-player.playing .bar2 i{animation:fill 30s linear forwards}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;background:rgba(27,26,46,.1)}
+.chip[aria-pressed=true]{background:#1B1A2E;color:#fff}
+.site[data-dir=mosaique] .fact:nth-child(1){background:var(--blue);color:#F5EFE4}
+.site[data-dir=mosaique] .fact:nth-child(2){background:var(--ochre)}
+.site[data-dir=mosaique] .fact:nth-child(3){background:var(--teal);color:#fff}
+.site[data-dir=mosaique] .fact:nth-child(4){background:var(--terra);color:#fff}
+.site[data-dir=mosaique] .fact span{color:inherit;opacity:.85}
+.site[data-dir=mosaique] .cite:nth-child(6n+1){background:var(--blue);color:#F5EFE4}
+.site[data-dir=mosaique] .cite:nth-child(6n+2){background:var(--ochre)}
+.site[data-dir=mosaique] .cite:nth-child(6n+3){background:var(--teal);color:#fff}
+.site[data-dir=mosaique] .cite:nth-child(6n+4){background:var(--terra);color:#fff}
+.site[data-dir=mosaique] .cite:nth-child(6n+5){background:#fff}
+.site[data-dir=mosaique] .cite:nth-child(6n){background:var(--rose)}
+.site[data-dir=mosaique] .cite span,.site[data-dir=mosaique] .cite .n{color:inherit;opacity:.85}
+.site[data-dir=mosaique] .path:first-child{background:var(--blue);color:#F5EFE4}
+.site[data-dir=mosaique] .path:first-child .muted{color:inherit;opacity:.85}
+.site[data-dir=mosaique] .path:first-child .btn{background:#F5EFE4;color:var(--blue)}
+.site[data-dir=mosaique] .path:last-child{background:#fff}
+
+/* ===== 4 · STORIES ===== */
+.site[data-dir=stories]{--bg:#FFFFFF;--bg2:#F3F2F0;--bg3:#E9E7E3;--ink:#111;--sub:#5E5B57;--mute:#8E8A84;--line:#ECEAE6;--accent:#111;--accent-ink:#fff;--accent-soft:#FFF3C4;--hfont:'Instrument Serif',Georgia,serif;--hweight:400;--htrack:-.01em;--r:24px}
+.site[data-dir=stories] .hdr{border:0}
+.site[data-dir=stories] .hdr .wrap{height:56px}
+.s-row{display:flex;gap:14px;overflow-x:auto;padding:6px 20px 16px;scrollbar-width:none;max-width:1180px;margin:0 auto}
+.s-row::-webkit-scrollbar{display:none}
+.s-bub{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;border:0;background:transparent;padding:0}
+.s-bub .ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(#FFB800,#FF5A36,#C2389A,#FFB800)}
+.s-bub.seen .ring{background:var(--bg3)}
+.s-bub .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.s-bub span{font-size:12px;font-weight:500;text-align:center;line-height:1.2}
+.s-hero{margin:0 12px;border-radius:28px;overflow:hidden;position:relative;min-height:540px;color:#fff;display:flex;align-items:flex-end}
+@container (min-width:900px){ .s-hero{margin:0 auto;max-width:1140px;min-height:560px} }
+.s-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1) 20%,rgba(0,0,0,.82))}
+.s-hero .t{position:relative;z-index:1;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:720px}
+.s-hero h1{font-size:clamp(48px,10cqi,96px);line-height:.92}
+.s-hero .pill{align-self:flex-start;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.s-hero .btn{background:#fff;color:#111}
+.s-hero .btn.ghost{background:transparent;color:#fff}
+.feed{display:grid;gap:12px;padding:12px;max-width:1180px;margin:0 auto}
+@container (min-width:900px){ .feed{grid-template-columns:repeat(3,1fr);padding:20px} }
+.post{border-radius:var(--r);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.post .meta{padding:14px 16px 10px;display:flex;flex-direction:column;gap:6px}
+.post h3{font-size:30px;line-height:1}
+.post .who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+.post .who i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-weight:600}
+.post .acts{display:flex;gap:16px;padding:0 16px 14px;color:var(--sub);font-size:13px}
+.post .acts button{border:0;background:transparent;display:flex;gap:6px;align-items:center;padding:0;color:inherit}
+.post .acts button.on{color:#D92D20}
+.tabbar{position:sticky;bottom:0;z-index:16;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute);padding:6px 0}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.main span.c{width:44px;height:30px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+@container (min-width:920px){ .tabbar{display:none} }
+.site[data-dir=stories] .sec-h h2{font-size:clamp(36px,6cqi,56px)}
+.site[data-dir=stories] .fact b,.site[data-dir=stories] .cite b,.site[data-dir=stories] .path h3{font-size:24px}
+
+/* ===== 5 · CHEMIN ===== */
+.site[data-dir=chemin]{--bg:#F3F0EA;--bg2:#E9E4DA;--bg3:#DDD6C8;--ink:#141210;--sub:#57524A;--mute:#8A8378;--line:#D5CEC1;--accent:#2335A8;--accent-soft:#DFE2F6;--hfont:'Instrument Serif',Georgia,serif;--hweight:400;--htrack:-.02em;--r:6px}
+.site[data-dir=chemin] .hdr{background:var(--bg);border-bottom:1px solid var(--ink)}
+.site[data-dir=chemin] .btn{border-radius:6px}
+.c-hero{padding:48px 0 32px;border-bottom:1px solid var(--ink)}
+.c-hero .k{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;gap:12px}
+.c-hero h1{font-size:clamp(64px,17cqi,220px);line-height:.85;letter-spacing:-.035em}
+.c-hero h1 em,.c-band h2 em{font-style:italic;color:var(--accent)}
+.c-hero .row{display:grid;gap:24px;margin-top:28px;align-items:end}
+@container (min-width:860px){ .c-hero .row{grid-template-columns:1fr 1fr 1fr} }
+.c-hero .row .lead{font-size:19px;line-height:1.4}
+.c-hero .row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.c-hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+.c-hero .count div{background:transparent;border:1px solid var(--ink);border-radius:6px;backdrop-filter:none}
+.journey{display:grid;gap:0}
+@container (min-width:900px){ .journey{grid-template-columns:1fr 1fr;gap:48px} }
+.journey .pinned{display:none}
+@container (min-width:900px){ .journey .pinned{display:block;position:sticky;top:90px;height:560px} }
+.journey .pinned img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);transition:opacity .4s}
+.steps{position:relative;padding-left:44px}
+.steps::before{content:'';position:absolute;left:14px;top:10px;bottom:10px;width:1.5px;background:var(--ink);opacity:.25}
+.step{position:relative;padding:24px 0 40px}
+@container (min-width:900px){ .step{min-height:420px} }
+.step .n{position:absolute;left:-44px;top:26px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:all .3s}
+.step.on .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.step h3{font-size:clamp(34px,6cqi,56px);line-height:.95}
+.step p{font-size:17px;color:var(--sub);margin-top:12px;max-width:460px}
+.step .mimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);margin-top:16px}
+@container (min-width:900px){ .step .mimg{display:none} }
+.step .btn{margin-top:18px}
+.day{border-top:1px solid var(--ink)}
+.day > div{display:grid;grid-template-columns:90px 1fr;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@container (min-width:820px){ .day > div{grid-template-columns:140px 1fr 1fr} }
+.day b{font-family:var(--hfont);font-size:34px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1}
+.day span{font-size:22px;font-family:var(--hfont)}
+.day small{color:var(--sub);font-size:14px;grid-column:2}
+@container (min-width:820px){ .day small{grid-column:auto} }
+.c-band{background:var(--accent);color:#fff;padding:56px 0}
+.c-band h2{font-size:clamp(56px,13cqi,170px);line-height:.85;letter-spacing:-.035em}
+.c-band .row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-top:20px}
+.c-band .btn{background:#fff;color:var(--accent)}
+.site[data-dir=chemin] .fact,.site[data-dir=chemin] .cite,.site[data-dir=chemin] .path{background:transparent;border:1px solid var(--ink)}
+.site[data-dir=chemin] .card img{aspect-ratio:3/4}
+.site[data-dir=chemin] .sec-h{border-top:1px solid var(--ink);padding-top:14px}
+.site[data-dir=chemin] .sec-h h2{font-size:clamp(40px,7cqi,72px)}
+
+/* ===== DOSSIER ===== */
+.doc{max-width:1040px;margin:0 auto;padding:36px 16px 40px;font-size:15.5px}
+.doc h1{font-family:'Instrument Serif',serif;font-size:clamp(44px,7vw,72px);line-height:.95;font-weight:400;margin:6px 0 14px;letter-spacing:-.02em}
+.doc h2{font-family:'Instrument Serif',serif;font-size:40px;font-weight:400;margin:56px 0 14px;line-height:1}
+.doc .intro{font-size:18px;color:var(--c-sub);max-width:740px}
+.doc .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-sub)}
+.doc .p{color:var(--c-sub);max-width:760px;margin:0 0 16px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:26px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:16px}
+.kpi b{font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1;display:block}
+.kpi span{font-size:13px;color:var(--c-sub)}
+.dirs{display:grid;gap:14px}
+@media (min-width:760px){.dirs{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.dirs{grid-template-columns:repeat(3,1fr)}}
+.dcard{background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.dcard .sw{height:130px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px 16px}
+.dcard .sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcard .sw b{position:relative;z-index:1;font-size:32px;line-height:1}
+.dcard .t{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dcard p{margin:0;font-size:14px;color:var(--c-sub)}
+.dcard .pal{display:flex;gap:4px}
+.dcard .pal i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.dcard ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--c-sub)}
+.dcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#EFECE6}
+.go{border:1px solid var(--c-ink);background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.go:hover{background:var(--c-ink);color:#fff}
+.issues{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;overflow:hidden}
+.issue{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px;border-top:1px solid var(--c-line)}
+.issue:first-child{border-top:0}
+.issue .n{font-weight:700;color:var(--c-sub)}
+.issue p{margin:4px 0 0;color:var(--c-sub);font-size:14.5px}
+.doc code{font-size:12.5px;background:#EFECE6;padding:1px 5px;border-radius:4px;word-break:break-word}
+.sev{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.sev.bug{background:#FBE3E1;color:#9B2C22}.sev.ux{background:#FFF0D2;color:#7A5300}.sev.ok{background:#E3F1E6;color:#25613A}
+.cal{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:18px}
+.cal .months{display:grid;grid-template-columns:repeat(12,1fr);font-size:11px;color:var(--c-sub);margin-bottom:6px}
+.cal .track{position:relative;height:48px;background:#EFECE6;border-radius:10px;overflow:hidden}
+.cal .band{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 6px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;border-right:2px solid #fff;cursor:pointer}
+.cal .today-line{position:absolute;top:0;bottom:0;width:2px;background:#D92D20}
+.cal .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px}
+.cal .legend span{display:flex;align-items:center;gap:6px}
+.cal .legend i{width:12px;height:12px;border-radius:3px}
+.arch-sym{display:grid;gap:12px}
+@media (min-width:860px){.arch-sym{grid-template-columns:repeat(3,1fr)}}
+.sym{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--c-sub)}
+.sym h3{margin:0;color:var(--c-ink);font-size:16px}
+.sym ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.codeblk{background:#1F1D1A;color:#EDE6DA;border-radius:14px;padding:16px 18px;font:12.5px/1.6 ui-monospace,Menlo,monospace;overflow:auto;margin-top:12px;white-space:pre}
+.codeblk .c{color:#9C9384}.codeblk .k{color:#F2B35B}
+.props{display:grid;gap:12px}
+@media (min-width:760px){.props{grid-template-columns:1fr 1fr}}
+.prop{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.prop .num{font-size:12px;font-weight:700;color:var(--c-sub)}
+.prop h3{margin:0;font-size:17px}
+.prop p,.prop ul{margin:0;color:var(--c-sub);font-size:14.5px}
+.prop ul{padding-left:16px}
+.prop .go{align-self:flex-start;margin-top:6px}
+.keep{background:#fff;border-left:3px solid var(--c-ink);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:18px;color:var(--c-sub)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">taize.fr <small>5 directions · prototype</small></div>
+  <div class="tabs"><button id="tab-proto" aria-pressed="true">Prototype</button><button id="tab-props" aria-pressed="false">Propositions</button></div>
+</div>
+<div id="view-proto"><div class="stage mobile" id="stage"><div class="frame" id="frame"><div class="scroller" id="scroller"><div class="site" id="site"></div></div><div class="ov" id="ov"></div></div></div></div>
+<div id="view-props" class="hidden"><div class="doc" id="doc"></div></div>
+<div class="bar" id="bar">
+  <label>Direction <div class="seg" id="seg-dir"></div></label>
+  <label>Saison <select id="sel-season"></select></label>
+  <label>Page <select id="sel-page"><option value="home">Accueil</option><option value="jeunes">Jeunes 18-35</option><option value="lodz">Rencontre de Łódź</option></select></label>
+  <label>Langue du visiteur <select id="sel-lang"><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="it">Italiano</option><option value="es">Español</option><option value="en">English</option></select></label>
+  <label>Vue <div class="seg" id="seg-view"><button data-v="mobile">Mobile</button><button data-v="desktop">Ordinateur</button></div></label>
+</div>
+<script>
+const T='https://www.taize.fr';
+const img=(id,p='front_preview',s=1200)=>`${T}/media/variants/${p}/${s}/jpg/${id}.jpg`;
+const IM={herbe:img('40e060ff3e3f7f00'),herbe2:img('e08000f0e79e4000'),fleurs:img('69c013520f07c56','front_header',600),freres:img('ffffffa03f312000','front_portrait',600),lodzLogo:img('ffc3c3c3fffd00'),lodzRue:img('ffffd38181818000'),lodzGroupe:img('7efef0c010131040'),oecu:img('3e3e17160703071f'),priere:img('7f7e7e7ef4c00000'),bougie:img('2e4e6ee86e0e2c20'),vitrail:img('7070602063fff7f'),chants:img('3f91416f7f3f3910'),tentes:img('fffff77000000000'),prairie:img('fffffe5e1c000000'),ukraine:img('2befee63e0004'),solid:img('fe7ffef0e0200000')};
+const REG_JEUNES='https://register.taize.fr/entryPoint.xhtml?meeting=1&language=fr';
+const REG_LODZ=T+'/fr/inscription-lodz';
+const EE=new Date('2026-12-28T00:00:00+01:00');
+const TODAY=new Date();
+const DIRS=[{id:'rencontre',n:1,name:'Rencontre'},{id:'lumiere',n:2,name:'Lumière'},{id:'mosaique',n:3,name:'Mosaïque'},{id:'stories',n:4,name:'Stories'},{id:'chemin',n:5,name:'Chemin'}];
+const SEASONS=[
+  {id:'ee-avant',name:'Rencontre européenne · avant',short:'EE avant',from:'10-01',to:'12-27',color:'#C2502A'},
+  {id:'ee-pendant',name:'Rencontre européenne · pendant',short:'EE',from:'12-28',to:'01-01',color:'#8E2F18'},
+  {id:'ee-apres',name:'Rencontre européenne · après',short:'Après',from:'01-02',to:'01-15',color:'#D98A68'},
+  {id:'lettre',name:'Lettre de l’année',short:'Lettre',from:'01-16',to:'02-09',color:'#1D3A6B'},
+  {id:'paques',name:'Carême et Pâques',short:'Pâques',from:'02-10',to:'04-04',color:'#6F5A8E'},
+  {id:'ete',name:'Été des jeunes',short:'Été',from:'05-01',to:'08-31',color:'#2F7F7A'},
+  {id:'ordinaire',name:'Temps ordinaire',short:'Ordinaire',from:'—',to:'—',color:'#8C867C'}];
+const md=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function seasonFor(d){const k=md(d);for(const s of SEASONS){if(s.from==='—')continue;if(s.from<=s.to?(k>=s.from&&k<=s.to):(k>=s.from||k<=s.to))return s.id;}return 'ordinaire';}
+const AUTO=seasonFor(TODAY);
+const H={
+ 'ee-avant':{img:IM.lodzRue,eyebrow:'Łódź · 28 déc. 2026 – 1er janv. 2027',title:'Rendez-vous à Łódź',word:'Łódź<em>.</em>',lead:'La 49e Rencontre européenne. Des milliers de jeunes de 18 à 35 ans, accueillis par les familles et les Églises de Łódź.',cta:['Je m’inscris',REG_LODZ],cta2:['Partir avec mon pays','page:lodz'],count:true},
+ 'ee-pendant':{img:IM.priere,eyebrow:'En direct de Łódź · jour 2',title:'Ce soir, prions ensemble',word:'En <em>direct</em>.',lead:'La prière du soir avec les jeunes réunis à Łódź. Rejoignez-la où que vous soyez.',cta:['Regarder en direct','play:live'],cta2:['Programme du jour','#programme'],live:true},
+ 'ee-apres':{img:IM.oecu,eyebrow:'Łódź 2026-27',title:'Merci, Łódź',word:'Merci<em>.</em>',lead:'Revivez la rencontre, lisez la Lettre publiée à Łódź et découvrez la prochaine étape du pèlerinage de confiance.',cta:['Lire la Lettre 2027','#lettre'],cta2:['Les photos','#photos']},
+ 'lettre':{img:IM.vitrail,eyebrow:'Lettre 2026 · frère Matthew',title:'Que cherchez-vous ?',word:'Que <em>cherchez</em>-vous ?',lead:'Une lettre pour accompagner la réflexion des jeunes, des groupes et des paroisses toute l’année.',cta:['Lire la Lettre',T+'/fr/que-cherchez-vous'],cta2:['Pour les groupes',T+'/fr/que-cherches-tu']},
+ 'paques':{img:IM.priere,eyebrow:'Semaine sainte · 21 – 29 mars 2027',title:'Pâques à Taizé',word:'Pâques<em>.</em>',lead:'Les semaines les plus fréquentées de l’année. Arrivée et départ le lundi ; apportez une tente si vous le pouvez.',cta:['Je m’inscris pour Pâques',REG_JEUNES],cta2:['Chants de Pâques',T+'/fr/prieres-et-reflexions#les-chants']},
+ 'ete':{img:IM.herbe,eyebrow:'Chaque semaine · du dimanche au dimanche',title:'Cet été, une semaine à Taizé',word:'Cet <em>été</em>.',lead:'Prière trois fois par jour, partage en petits groupes, vie simple avec des jeunes de tout le continent.',cta:['Je choisis ma semaine','page:jeunes'],cta2:['Devenir bénévole',T+'/fr/accueil-a-taize#devenir-benevole']},
+ 'ordinaire':{img:IM.bougie,eyebrow:'Communauté œcuménique de Taizé',title:'Venez et voyez',word:'Venez<em>.</em>',lead:'Une communauté de frères de différentes Églises qui accueille chaque semaine des jeunes du monde entier.',cta:['Venir à Taizé','page:jeunes'],cta2:['Prier en direct','play:live']}};
+const CONTRIB={"Afrique du Sud":"10–18","Albanie":"7–12","Allemagne":"12–20","Argentine":"10–18","Australie":"12–20","Autriche":"12–20","Belgique":"12–20","Biélorussie":"7–12","Bosnie-Herzégovine":"8–15","Brésil":"10–18","Bulgarie":"8–15","Chili":"10–18","Corée du Sud":"10–18","Croatie":"10–16","Danemark":"12–20","Espagne":"10–18","Estonie":"10–18","Finlande":"12–20","France":"12–20","Grèce":"10–16","Hongrie":"10–18","Irak":"10–18","Irlande":"12–20","Israël":"10–18","Italie":"10–18","Lettonie":"10–18","Liban":"10–18","Lituanie":"10–18","Luxembourg":"12–20","Macédoine du Nord":"8–15","Malte":"10–18","Mexique":"10–18","Moldavie":"7–12","Monténégro":"8–15","Norvège":"12–20","Nouvelle-Zélande":"12–20","Palestine":"10–18","Pays-Bas":"12–20","Pologne":"10–18","Portugal":"10–18","Roumanie":"10–16","Royaume-Uni":"12–20","Russie":"8–15","Serbie":"8–15","Slovaquie":"10–18","Slovénie":"10–18","Suisse":"12–20","Suède":"12–20","Syrie":"10–18","Taïwan":"10–18","Tchéquie":"10–18","Ukraine":"7–12","Égypte":"10–18","États-Unis":"12–20"};
+const LANG_COUNTRY={de:'Allemagne',pl:'Pologne',it:'Italie',es:'Espagne',en:'Royaume-Uni',fr:'France'};
+const LANG_BANNER={de:['Diese Seite gibt es auch auf Deutsch.','Auf Deutsch lesen'],pl:['Ta strona jest dostępna również po polsku.','Czytaj po polsku'],it:['Questa pagina esiste anche in italiano.','Leggi in italiano'],es:['Esta página también está en español.','Leer en español'],en:['This page is also available in English.','Read in English']};
+const LANGS=[['Français','FR'],['English','EN'],['Deutsch','DE'],['Polski','PL'],['Italiano','IT'],['Español','ES'],['Português','PT'],['Nederlands','NL'],['Magyar','HU'],['Lietuvių','LT'],['Slovenčina','SK'],['Tiếng Việt','VI'],['繁體中文','ZH']];
+const PRAYERS=[[8,15,'Matin'],[12,20,'Midi'],[20,30,'Soir']];
+function nextPrayer(){for(const [h,m,l] of PRAYERS){const d=new Date(TODAY);d.setHours(h,m,0,0);if(d>TODAY)return {d,l,h,m};}const d=new Date(TODAY);d.setDate(d.getDate()+1);d.setHours(8,15,0,0);return {d,l:'Matin',h:8,m:15};}
+const daysTo=d=>Math.max(0,Math.ceil((d-TODAY)/864e5));
+const STORIES={
+  lodz:{t:'Łódź',img:IM.lodzRue,slides:[{img:IM.lodzRue,h:'J-'+daysTo(EE)+' avant Łódź',p:'49e Rencontre européenne, du 28 décembre au 1er janvier.'},{img:IM.lodzGroupe,h:'Accueillis chez l’habitant',p:'Familles et paroisses de toutes les Églises ouvrent leurs portes.'},{img:IM.lodzLogo,h:'6 cités au choix',p:'Parole, dialogue, femmes, technologie, culture, Esprit : les 29 et 30 décembre.',cta:['Je m’inscris',REG_LODZ]}]},
+  live:{t:'En direct',img:IM.bougie,slides:[{img:IM.priere,h:'Ce soir à 20 h 30',p:'La prière du soir, en direct depuis l’église de la Réconciliation.',cta:['Regarder','play:live']},{img:IM.bougie,h:'Silence',p:'Au cœur de la prière, un long moment de silence.'}]},
+  semaine:{t:'Une semaine',img:IM.herbe,slides:[{img:IM.herbe,h:'Dimanche → dimanche',p:'Jeunes de 18 à 35 ans, toute l’année.'},{img:IM.tentes,h:'Vie simple',p:'Dortoir chauffé en hiver, tente en été.'},{img:IM.herbe2,h:'Petits groupes',p:'Chaque jour, une réflexion biblique et un partage.',cta:['Choisir ma semaine','page:jeunes']}]},
+  chant:{t:'Chant du jour',img:IM.chants,slides:[{img:IM.chants,h:'Ubi caritas',p:'Partitions et voix séparées : soprano, alto, ténor, basse.',cta:['Écouter',T+'/fr/prieres-et-reflexions#les-chants']}]},
+  lettre:{t:'Lettre 2026',img:IM.vitrail,slides:[{img:IM.vitrail,h:'Que cherchez-vous ?',p:'La Lettre de frère Matthew, avec des questions pour les groupes.',cta:['Lire',T+'/fr/que-cherchez-vous']}]},
+  benevoles:{t:'Bénévoles',img:IM.tentes,slides:[{img:IM.tentes,h:'Rester quelques mois',p:'Accueil, cuisine, montage des tentes… au rythme de la communauté.',cta:['En savoir plus',T+'/fr/accueil-a-taize#devenir-benevole']}]}};
+const SEARCH=[['Pages','Jeunes 18-35 : une semaine à Taizé','page:jeunes','inscription semaine jeunes dates prix'],['Pages','Rencontre européenne de Łódź','page:lodz','lodz europe rencontre inscription décembre'],['Pages','Jeunes 15-17 ans',T+'/fr/jeunes-mineurs','mineurs ados groupe'],['Pages','Adultes et familles',T+'/fr/adultes','adultes familles enfants'],['Pages','Devenir bénévole',T+'/fr/accueil-a-taize#devenir-benevole','bénévole volontaire'],['Pages','Horaires des prières',T+'/fr/horaires-des-prieres-a-taize','horaires prière heure'],['Prier','Prière en direct','play:live','direct live vidéo prière'],['Prier','Lecture biblique du jour',T+'/fr/prieres-et-reflexions#lecture-biblique-quotidienne','bible lecture jour'],['Prier','Lettre 2026 « Que cherchez-vous ? »',T+'/fr/que-cherchez-vous','lettre matthew'],['Chants','Bleibet hier und wachet mit mir',T+'/fr/prieres-et-reflexions#les-chants','chant chants bleibet'],['Chants','Ubi caritas',T+'/fr/prieres-et-reflexions#les-chants','chant chants ubi caritas'],['Chants','Laudate omnes gentes',T+'/fr/prieres-et-reflexions#les-chants','chant chants laudate'],['Chants','Dans nos obscurités',T+'/fr/prieres-et-reflexions#les-chants','chant chants obscurités'],['Communauté','Les frères et leur histoire',T+'/fr/la-communaute','frères roger histoire communauté'],['Communauté','Boutique et ateliers',T+'/fr/salle-d-exposition','boutique poterie émaux livres']];
+
+const st={dir:'rencontre',season:AUTO,page:'home',view:'mobile',lang:(navigator.language||'fr').slice(0,2),tab:'proto',week:0,country:null,bannerClosed:false,ov:null,story:null,slide:0,lit:false,candles:1243,liked:{},playing:{},q:'',seen:{}};
+if(!LANG_BANNER[st.lang]&&st.lang!=='fr')st.lang='fr';
+try{const h=new URLSearchParams(location.hash.slice(1));for(const k of ['dir','season','page','view','lang','tab'])if(h.get(k))st[k]=h.get(k);}catch(e){}
+const save=()=>{const h=new URLSearchParams();for(const k of ['dir','season','page','view','lang','tab'])h.set(k,st[k]);history.replaceState(null,'','#'+h);};
+
+const sv=(d,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={menu:sv('<path d="M4 7h16M4 12h16M4 17h10"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','ico sm'),x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),arrow:sv('<path d="M5 12h14M13 6l6 6-6 6"/>','ico sm'),arrowUR:sv('<path d="M7 17 17 7M8 7h9v9"/>','ico sm'),home:sv('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),pray:sv('<path d="M12 3v4M12 21c-4 0-6-3-6-6 0-4 6-8 6-8s6 4 6 8c0 3-2 6-6 6z"/>'),map:sv('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'),users:sv('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>'),heart:sv('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','ico sm'),share:sv('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/>','ico sm'),flame:sv('<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>'),
+ play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',playS:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'};
+
+const href=v=>v.startsWith('page:')?`href="#" data-page="${v.slice(5)}"`:v.startsWith('play:')?`href="#" data-play-link="${v.slice(5)}"`:`href="${v}"`;
+const btn=(c,cls='')=>`<a class="btn ${cls}" ${href(c[1])}>${c[0]}</a>`;
+function countdown(){const ms=Math.max(0,EE-TODAY);const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;return `<div class="count"><div><b data-cd="d">${d}</b><small>jours</small></div><div><b data-cd="h">${h}</b><small>heures</small></div><div><b data-cd="m">${m}</b><small>minutes</small></div></div>`;}
+function player(cap){const p=st.playing.live;return `<div class="player ${p?'playing':''}" data-play="live" id="live"><img src="${IM.priere}" alt=""><span class="live"><i></i>EN DIRECT</span><div class="pl"><span>${I.play}</span></div><div class="cap"><span>${p?'En lecture · ':''}${cap}</span><span class="eq"><i></i><i></i><i></i><i></i></span></div></div>`;}
+const sec=(title,more,inner,id='')=>`<section class="sec" ${id?`id="${id}"`:''}><div class="wrap">${title?`<div class="sec-h"><h2>${title}</h2>${more?`<a href="#">${more} ${I.arrow}</a>`:''}</div>`:''}${inner}</div></section>`;
+const rail=list=>`<div class="rail">${list.map(c=>`<a class="card" ${href(c.href||'#')}><div class="ph"><img src="${c.img}" alt="" loading="lazy">${c.tag?`<span class="tag">${c.tag}</span>`:''}</div><div><h3>${c.t}</h3>${c.p?`<p>${c.p}</p>`:''}</div></a>`).join('')}</div>`;
+const isEE=()=>['ee-avant','ee-pendant'].includes(st.season);
+const liveCap=()=>st.season==='ee-pendant'?'Prière du soir · Łódź':'Prière du soir · Taizé';
+
+function header(){
+  const nav=[['Venir à Taizé','jeunes'],['Prier','live'],['Rencontres','lodz'],['La communauté','#']];
+  return `<header class="hdr"><div class="wrap"><a class="logo" href="#" data-page="home">Taizé</a>
+    <nav class="nav">${nav.map(([l,k])=>`<a href="#" ${['jeunes','lodz'].includes(k)?`data-page="${k}"`:k==='live'?'data-play-link="live"':''} class="${st.page===k?'on':''}">${l}</a>`).join('')}</nav>
+    <div class="right"><button class="iconbtn" data-ov="search" title="Rechercher (⌘K)">${I.search}</button><button class="iconbtn" data-ov="lang" title="Langue">${I.globe} FR</button><a class="btn sm cta" href="${isEE()?REG_LODZ:REG_JEUNES}">S’inscrire</a><button class="iconbtn burger" data-ov="drawer" title="Menu">${I.menu}</button></div></div></header>`;
+}
+function langBanner(){if(st.lang==='fr'||st.bannerClosed)return '';const b=LANG_BANNER[st.lang];return `<div class="langbanner"><div class="wrap">${I.globe}<span>${b[0]}</span><a href="#" data-act="toast" data-msg="Prototype : la version traduite n’est pas incluse">${b[1]}</a><button data-act="closeBanner" title="Fermer">${I.x}</button></div></div>`;}
+function footer(){return `<footer class="ftr"><div class="wrap"><div class="cols"><div><b>Venir à Taizé</b><a href="#" data-page="jeunes">Jeunes 18-35</a><a href="#">Jeunes 15-17</a><a href="#">Adultes et familles</a><a href="#">Devenir bénévole</a></div><div><b>Prier</b><a href="#" data-play-link="live">En direct</a><a href="#">Lecture du jour</a><a href="#">Chants</a><a href="#">Lettre de l’année</a></div><div><b>Rencontres</b><a href="#" data-page="lodz">Łódź 2026-27</a><a href="#">Dans le monde</a></div><div><b>Contact</b><a href="#">Inscriptions · +33 3 85 50 30 02</a><a href="#">Communauté · +33 3 85 50 30 30</a><a href="#">Protection des personnes</a></div></div><div class="base"><span>© Communauté de Taizé</span><span>Instagram · Spotify · YouTube</span></div></div></footer>`;}
+const sticky=(l,u)=>`<div class="sticky-cta"><a class="btn" ${href(u)}>${l}</a></div>`;
+function tabbar(){const t=[['home','Accueil',I.home],['jeunes','Venir',I.map],['main'],['live','Prier',I.pray],['lodz','Łódź',I.users]];return `<nav class="tabbar">${t.map(([k,l,i])=>k==='main'?`<button class="main" data-ov="search"><span class="c">${I.search}</span><span>Chercher</span></button>`:`<button class="${st.page===k?'on':''}" ${k==='live'?'data-play-link="live"':`data-page="${k}"`}>${i}<span>${l}</span></button>`).join('')}</nav>`;}
+
+const B={
+  live:()=>sec(st.dir==='lumiere'?'Prier <em>avec nous</em>':'Prier avec nous','Horaires',`<div class="split">${player(liveCap())}<div style="display:flex;flex-direction:column;gap:14px"><h3 style="font-size:28px">La prière commune, en direct</h3><p class="muted">Trois fois par jour, frères et jeunes se rassemblent pour chanter, lire la Parole et faire silence. Suivez-la en direct ou en différé.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#" data-play-link="live">Regarder</a><a class="btn sm ghost" href="${T}/fr/prieres-et-reflexions#les-chants">Les chants</a></div></div></div>`),
+  venir:()=>sec('Venir à Taizé','Toutes les possibilités',rail([{img:IM.herbe,tag:'18-35 ans',t:'Une semaine à Taizé',p:'Toute l’année, du dimanche au dimanche.',href:'page:jeunes'},{img:IM.fleurs,tag:'15-17 ans',t:'Avec ton groupe',p:'Accompagnés par un adulte responsable.',href:T+'/fr/jeunes-mineurs'},{img:IM.prairie,tag:'Retraite',t:'Une semaine en silence',p:'Prendre du recul, accompagné.',href:T+'/fr/accueil-a-taize#semaine-de-silence'},{img:IM.freres,tag:'35 ans et plus',t:'Adultes et familles',p:'Des semaines adaptées, avec ou sans enfants.',href:T+'/fr/adultes'}])),
+  actus:()=>sec('Actualités','Toutes',rail([{img:IM.lodzGroupe,tag:'Łódź 2026',t:'Nouvelles de la préparation',href:T+'/fr/lodz-2026-27'},{img:IM.ukraine,tag:'Sept. – oct. 2026',t:'Voyage en Ukraine',href:T+'/fr/voyage-en-ukraine'},{img:IM.solid,tag:'Solidarité',t:'Collecte pour l’Ukraine',href:T+'/fr/collecte-solidaire-pour-l-ukraine'}])),
+  cites:()=>sec('1 rencontre, 6 cités',null,`<p class="muted" style="max-width:620px;margin:-8px 0 20px">Les 29 et 30 décembre, chacun choisit un parcours thématique : exposés, ateliers pratiques, tables rondes.</p><div class="cites">${[['Cité de la Parole','La Bible avec de jeunes biblistes et des créateurs en ligne'],['Cité du dialogue','Juifs, orthodoxes, protestants, catholiques : l’unité dans la diversité'],['Cité des femmes','Celles qui ont construit Łódź, hier et aujourd’hui'],['Cité de la technologie','La foi dans un monde qui change vite'],['Cité de la culture','Art, musique et ville'],['Cité de l’Esprit','Prière et vie intérieure']].map(([b,s],i)=>`<div class="cite"><span class="n">0${i+1}</span><b>${b}</b><span>${s}</span></div>`).join('')}</div>`),
+  paths:()=>sec('Deux façons de venir',null,`<div class="paths"><div class="path"><div class="eyebrow" style="color:inherit;opacity:.7">Le plus simple</div><h3>Avec un groupe de mon pays</h3><p class="muted">Des responsables organisent le voyage depuis chaque pays et région ; vous vous inscrivez auprès d’eux.</p><div class="field"><label>Je pars de</label><select><option>France</option><option>Deutschland</option><option>Polska</option><option>Italia</option><option>España</option><option>Nederland</option></select></div><a class="btn sm" href="${REG_LODZ}">Voir les contacts</a></div><div class="path"><div class="eyebrow">Seul ou en créant un groupe</div><h3>Inscription directe</h3><p class="muted">Remplissez le formulaire même si certains détails ne sont pas encore sûrs ; vous pourrez tout modifier ensuite.</p><a class="btn sm" href="${REG_LODZ}">S’inscrire à Łódź</a></div></div>`,'paths'),
+  programme:()=>sec('Programme du jour',null,`<div class="prog">${[['Matin','Prière dans les paroisses d’accueil, puis petits groupes'],['Midi','Prière commune au centre-ville'],['Après-midi','Parcours des cités'],['Soir','Prière commune, en direct sur taize.fr'],['Nuit','Retour dans les familles']].map(([h,t],i)=>`<div class="${i===2?'now':''}"><b>${h}</b><span>${t}${i===2?' · <strong>maintenant</strong>':''}</span></div>`).join('')}</div><p class="note">Exemple de structure ; les horaires réels viennent du programme officiel.</p>`,'programme'),
+  lettre:()=>sec(null,null,`<div class="split"><img src="${IM.vitrail}" alt="" class="${st.dir==='lumiere'?'arch':''}"><div style="display:flex;flex-direction:column;gap:14px"><div class="eyebrow">${st.season==='ee-apres'?'Lettre 2027 · publiée à Łódź':'Lettre 2026'}</div><h2 style="font-size:clamp(36px,6cqi,60px)">${st.season==='ee-apres'?'(Titre de la Lettre 2027)':'Que cherchez-vous ?'}</h2><p class="muted">Une lettre de frère Matthew, à lire seul ou à partager en groupe, avec des questions pour la réflexion.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="${T}/fr/que-cherchez-vous">Lire</a><a class="btn sm ghost" href="${T}/fr/que-cherches-tu">Pour les groupes</a></div></div></div>`,'lettre'),
+  photos:()=>sec('Łódź en images','Toutes les photos',rail([{img:IM.lodzRue,t:'Arrivée'},{img:IM.oecu,t:'Prières œcuméniques'},{img:IM.lodzGroupe,t:'Dans les rues'}]),'photos'),
+  paques:()=>sec('Pâques 2027, bon à savoir',null,`<div class="facts">${[['Semaine sainte','Dim. 21/03 → lun. 29/03 ; arrivée possible n’importe quel jour.'],['Semaine de Pâques','Lun. 29/03 → dim. 04/04.'],['Forte affluence','Tente, tapis de sol et sac de couchage.'],['En groupe','Le responsable inscrit tout le groupe.']].map(([b,s])=>`<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`),
+  benevole:()=>sec(null,null,`<div class="split"><img src="${IM.tentes}" alt=""><div style="display:flex;flex-direction:column;gap:14px"><div class="eyebrow">Bénévolat</div><h2 style="font-size:clamp(32px,5cqi,48px)">Rester quelques semaines</h2><p class="muted">Accueil, cuisine, montage des tentes… et la prière au rythme de la communauté.</p><a class="btn sm ghost" style="align-self:flex-start" href="${T}/fr/accueil-a-taize#devenir-benevole">En savoir plus</a></div></div>`)};
+const ORDER={'ee-avant':['paths','cites','live','venir','actus'],'ee-pendant':['programme','live','cites','actus'],'ee-apres':['lettre','photos','venir'],'lettre':['lettre','live','venir','actus'],'paques':['paques','live','venir','actus'],'ete':['venir','benevole','live','actus'],'ordinaire':['venir','live','lettre','actus']};
+const blocks=(skip=[])=>ORDER[st.season].filter(k=>!skip.includes(k)).map(k=>B[k]()).join('');
+
+/* 1 · RENCONTRE */
+function homeRencontre(){const h=H[st.season];
+  const w=['Bienvenue','Willkommen','Witajcie','Benvenuti','Bienvenidos','Welcome','Bem-vindos','Welkom','Üdvözlünk','Sveiki'];
+  const band=isEE()?'':`<section class="sec"><div class="wrap"><div class="r-band"><img src="${IM.lodzRue}" alt=""><div class="t"><div class="eyebrow" style="color:#FFB38F">Rencontres européennes</div><h2>Łódź 2026-27</h2><p style="opacity:.8">Chaque fin d’année, une ville d’Europe accueille des milliers de jeunes.</p><a class="btn" style="align-self:flex-start" href="#" data-page="lodz">Découvrir</a></div></div></div></section>`;
+  return header()+`<section class="r-hero"><img src="${h.img}" alt=""><div class="wrap"><div class="eyebrow">${h.live?'● En direct':h.eyebrow}</div><h1>${h.title}</h1><p class="lead">${h.lead}</p>${h.count?countdown():''}<div class="actions">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div></section><div class="marquee"><div class="t">${[...w,...w].map(x=>`<span>${x}</span>`).join('')}</div></div>`+blocks()+band+footer()+sticky(h.cta[0],h.cta[1]);}
+
+/* 2 · LUMIÈRE */
+function homeLumiere(){const h=H[st.season];const np=nextPrayer();const mins=Math.max(1,Math.round((np.d-TODAY)/6e4));const hh=Math.floor(mins/60),mm=mins%60;
+  const hero=`<section class="l-hero"><div class="wrap"><div class="g"><div><div class="l-next"><span class="dot"></span><span>Prochaine prière · <b>${np.l.toLowerCase()} ${np.h} h ${String(np.m).padStart(2,'0')}</b> · dans ${hh?hh+' h ':''}${mm} min</span></div><div class="eyebrow" style="color:var(--accent)">${h.eyebrow}</div><h1 style="margin-top:12px">${h.title.replace(/(\S+)$/,'<em>$1</em>')}</h1><p class="lead">${h.lead}</p>${h.count?`<div style="margin-top:22px">${countdown()}</div>`:''}<div class="actions">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div><div class="pic"><img class="arch" src="${h.live?IM.priere:h.img}" alt=""><div class="badge">${I.flame}<div><b style="display:block;font-size:14px">${st.candles.toLocaleString('fr-FR')} bougies</b><span style="font-size:12px;color:var(--sub)">allumées aujourd’hui</span></div></div></div></div></div></section>`;
+  const times=sec('Trois fois <em>par jour</em>',null,`<div class="split">${player(liveCap())}<div><p class="muted" style="font-size:17px">Le matin, à midi, le soir : chants, Parole, silence. Rejoignez la prière en direct, où que vous soyez.</p><div class="l-times">${PRAYERS.map(([a,b,l])=>`<div class="${l===np.l?'on':''}"><b>${a}:${String(b).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}</div><p class="note">Horaires indicatifs, heure de Taizé.</p></div></div>`);
+  const candle=sec(null,null,`<div class="candle ${st.lit?'lit':''}"><div class="flame"><div class="halo"></div><div class="f"></div><div class="wick"></div><div class="wax"></div></div><div style="display:flex;flex-direction:column;gap:14px"><div class="eyebrow" style="color:var(--accent)">Une prière pour quelqu’un</div><h2 style="font-size:clamp(34px,6cqi,56px)">${st.lit?'Votre bougie <em>brûle</em> ce soir':'Allumer une <em>bougie</em>'}</h2><p class="muted" style="max-width:520px">${st.lit?'Elle sera portée à la prière du soir avec toutes les autres. Merci.':'Confiez une intention : elle sera portée dans la prière du soir, avec les jeunes présents sur la colline.'}</p><div>${st.lit?`<button class="btn ghost" data-act="toast" data-msg="Lien copié">${I.share} Inviter un ami à prier</button>`:`<button class="btn" data-act="light">${I.flame} Allumer</button>`}</div></div></div>`);
+  return header()+hero+(st.season==='ee-avant'?B.paths():'')+times+candle+blocks(['live','paths'])+footer()+sticky(h.cta[0],h.cta[1]);}
+
+/* 3 · MOSAÏQUE */
+const weave=`<svg class="weave" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7">${[0,1,2,3,4,5].map(i=>`<path d="M${-10+i*20} 110 L${50+i*20} -10"/><path d="M${-10+i*20} -10 L${50+i*20} 110"/>`).join('')}</g></svg>`;
+const weekPrice=()=>{const r=CONTRIB[st.country||LANG_COUNTRY[st.lang]||'France'].split('–').map(Number);return r[0]*7+'–'+r[1]*7+' €';};
+function homeMosaique(){const h=H[st.season];const np=nextPrayer();const c=st.country||LANG_COUNTRY[st.lang]||'France';const t=[];
+  t.push(`<a class="tile img w2 h2" ${href(h.cta[1])}><img src="${h.live?IM.priere:h.img}" alt=""><span class="k">${h.eyebrow}</span><h2>${h.title}</h2><p style="max-width:440px;opacity:.9">${h.lead}</p><span class="btn sm" style="align-self:flex-start;background:#fff;color:#1B1A2E">${h.cta[0]}</span></a>`);
+  if(st.season==='ee-avant')t.push(`<a class="tile t-terra" href="#" data-page="lodz"><span class="k">Avant Łódź</span><div class="big" data-cd="d">${daysTo(EE)}</div><span>jours · 28.12 → 01.01</span>${weave}</a>`);
+  t.push(`<a class="tile t-blue" href="#" data-play-link="live"><span class="k">Prière en direct</span><h3>${st.season==='ee-pendant'?'Ce soir depuis Łódź':np.l+' · '+np.h+' h '+String(np.m).padStart(2,'0')}</h3><span class="go2">${I.arrowUR}</span><span style="margin-top:auto;font-size:14px;opacity:.85">Trois fois par jour</span></a>`);
+  t.push(`<a class="tile t-cream" href="${T}/fr/prieres-et-reflexions#lecture-biblique-quotidienne"><span class="k" style="color:var(--accent)">Lecture du jour</span><h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;letter-spacing:-.01em">« Venez à ma suite. »</h3><span class="muted" style="margin-top:auto">Matthieu 4, 18-20</span></a>`);
+  t.push(`<div class="tile t-teal"><span class="k">Chant du jour</span><h3>Ubi caritas</h3><span style="opacity:.85;font-size:14px">Voix séparées · 3 min</span><div class="mini-player ${st.playing.chant?'playing':''}"><button data-play="chant" title="${st.playing.chant?'Pause':'Écouter'}">${st.playing.chant?I.pause:I.playS}</button><div class="bar2"><i></i></div></div></div>`);
+  t.push(`<a class="tile img w2" href="#" data-page="jeunes"><img src="${IM.herbe2}" alt=""><span class="k">18-35 ans</span><h3 style="font-size:36px">Une semaine à Taizé</h3><span style="opacity:.9">Toute l’année, du dimanche au dimanche</span></a>`);
+  t.push(`<div class="tile t-ochre"><span class="k">Je viens de…</span><div class="chiprow">${['Allemagne','Pologne','Italie','Espagne','France'].map(x=>`<button class="chip" data-country="${x}" aria-pressed="${c===x}">${x}</button>`).join('')}</div><span style="margin-top:auto;font-size:14px">Une semaine : <b style="font-size:22px">${weekPrice()}</b></span></div>`);
+  t.push(`<a class="tile t-rose" href="${T}/fr/que-cherchez-vous"><span class="k">Lettre 2026</span><h3 style="font-size:32px">Que cherchez-vous ?</h3><span class="go2" style="background:rgba(27,26,46,.12)">${I.arrowUR}</span></a>`);
+  if(!isEE())t.push(`<a class="tile img" href="#" data-page="lodz"><img src="${IM.lodzRue}" alt=""><span class="k">Rencontres</span><h3>Łódź 2026-27</h3></a>`);
+  t.push(`<a class="tile img" href="${T}/fr/accueil-a-taize#devenir-benevole"><img src="${IM.tentes}" alt=""><span class="k">Bénévolat</span><h3>Rester quelques semaines</h3></a>`);
+  t.push(`<a class="tile img w2" href="${T}/fr/voyage-en-ukraine"><img src="${IM.ukraine}" alt=""><span class="k">Actualité</span><h3>Voyage en Ukraine</h3></a>`);
+  const extra=st.season==='ee-avant'?B.paths()+B.cites():st.season==='ee-pendant'?B.programme():st.season==='paques'?B.paques():'';
+  return header()+`<div class="wrap"><div class="bento">${t.join('')}</div></div>`+extra+footer()+sticky(h.cta[0],h.cta[1]);}
+
+/* 4 · STORIES */
+const storyRow=keys=>`<div class="s-row">${keys.map(k=>`<button class="s-bub ${st.seen[k]?'seen':''}" data-story="${k}"><span class="ring"><img src="${STORIES[k].img}" alt=""></span><span>${STORIES[k].t}</span></button>`).join('')}</div>`;
+const post=p=>`<article class="post"><a ${href(p.href||'#')}><img src="${p.img}" alt="" loading="lazy"></a><div class="meta"><div class="who"><i>T</i>Taizé · ${p.when}</div><h3>${p.t}</h3>${p.p?`<p class="muted" style="font-size:14.5px">${p.p}</p>`:''}</div><div class="acts"><button data-like="${p.id}" class="${st.liked[p.id]?'on':''}">${I.heart}${(p.likes+(st.liked[p.id]?1:0)).toLocaleString('fr-FR')}</button><button data-act="toast" data-msg="Lien copié">${I.share}Partager</button></div></article>`;
+function homeStories(){const h=H[st.season];const keys=isEE()?['lodz','live','semaine','chant','lettre','benevoles']:['semaine','live','chant','lettre','lodz','benevoles'];
+  const posts=[{id:'p1',img:IM.lodzGroupe,t:'Les frères sont à Łódź',p:'Dernières nouvelles de la préparation.',when:'il y a 2 j',likes:842,href:T+'/fr/lodz-2026-27'},{id:'p2',img:IM.herbe,t:'Une semaine ici',p:'Dimanche → dimanche, toute l’année.',when:'épinglé',likes:2310,href:'page:jeunes'},{id:'p3',img:IM.chants,t:'Apprendre « Ubi caritas »',p:'Quatre voix, une minute chacune.',when:'aujourd’hui',likes:517,href:T+'/fr/prieres-et-reflexions#les-chants'},{id:'p4',img:IM.ukraine,t:'Voyage en Ukraine',when:'oct. 2026',likes:1204,href:T+'/fr/voyage-en-ukraine'},{id:'p5',img:IM.tentes,t:'Ils restent tout l’été',p:'Rencontrez les bénévoles.',when:'sept. 2026',likes:688,href:T+'/fr/accueil-a-taize#devenir-benevole'},{id:'p6',img:IM.vitrail,t:'Que cherchez-vous ?',p:'La Lettre 2026 en 3 minutes.',when:'janv. 2026',likes:1530,href:T+'/fr/que-cherchez-vous'}];
+  const extra=st.season==='ee-avant'?B.cites():st.season==='ee-pendant'?B.programme()+B.live():'';
+  return header()+storyRow(keys)+`<section class="s-hero"><img src="${h.live?IM.priere:h.img}" alt=""><div class="t"><span class="pill">${h.live?'● En direct':h.eyebrow}</span><h1>${h.title}</h1><p style="opacity:.9;font-size:16px">${h.lead}</p>${h.count?countdown():''}<div style="display:flex;gap:10px;flex-wrap:wrap">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div></section>`+extra+`<section style="padding:32px 0 24px"><div class="wrap"><div class="sec-h" style="margin-bottom:4px"><h2>Le fil</h2><a href="#">Tout voir ${I.arrow}</a></div></div><div class="feed">${posts.map(post).join('')}</div></section>`+footer()+tabbar();}
+
+/* 5 · CHEMIN */
+function homeChemin(){const h=H[st.season];const dstr=TODAY.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  const steps=[['Choisir sa semaine','Du dimanche au dimanche, toute l’année pour les 18-35 ans. Les semaines de Pâques et d’été sont les plus vivantes.',IM.herbe,['Voir les semaines','page:jeunes']],['Arriver le dimanche','Accueil l’après-midi, installation au dortoir ou sous la tente, première prière le soir.',IM.tentes],['Prier trois fois par jour','Chants simples et répétés, lecture, long silence. Personne n’a besoin de savoir comment faire.',IM.priere],['Partager en petits groupes','Une réflexion biblique le matin, puis un partage avec des jeunes d’autres pays et d’autres Églises.',IM.herbe2],['Repartir autrement','Rentrer chez soi avec des amis de toute l’Europe, et parfois une question qui reste.',IM.prairie,['Je m’inscris',REG_JEUNES]]];
+  const hero=`<section class="c-hero"><div class="wrap"><div class="k"><span>${h.eyebrow}</span><span>${dstr}</span></div><h1>${h.word}</h1><div class="row"><p class="lead">${h.lead}</p><div style="display:flex;flex-direction:column;gap:16px">${h.count?countdown():''}<div class="actions">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div><img src="${h.live?IM.priere:h.img}" alt=""></div></div></section>`;
+  const journey=`<section class="sec"><div class="wrap"><div class="sec-h"><h2>Le chemin, en cinq pas</h2><span class="muted" style="font-size:14px">Du site à la colline</span></div><div class="journey"><div class="steps">${steps.map(([t,p,im,c],i)=>`<div class="step ${i===0?'on':''}" data-img="${im}"><span class="n">${i+1}</span><h3>${t}</h3><p>${p}</p><img class="mimg" src="${im}" alt="" loading="lazy">${c?btn(c,'sm'):''}</div>`).join('')}</div><div class="pinned"><img id="pinimg" src="${steps[0][2]}" alt=""></div></div></div></section>`;
+  const day=sec('Une journée à Taizé',null,`<div class="day">${[['8:15','Prière du matin','puis petit-déjeuner'],['10:00','Réflexion biblique','avec un frère ou une sœur, puis petits groupes'],['12:20','Prière de midi','puis repas'],['14:00','Travail','cuisine, accueil, nettoyage'],['17:00','Ateliers','foi, société, écologie, art'],['20:30','Prière du soir','les chants continuent tard']].map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('')}</div><p class="note">Journée type, horaires indicatifs.</p>`);
+  const band=isEE()?'':`<section class="c-band"><div class="wrap"><div class="eyebrow" style="color:#fff;opacity:.7">Rencontre européenne · 28.12 → 01.01</div><h2>Łódź 2026-27</h2><div class="row"><p style="max-width:440px;opacity:.85;font-size:17px">Chaque fin d’année, une ville d’Europe ouvre ses portes à des milliers de jeunes.</p><a class="btn" href="#" data-page="lodz">Découvrir</a></div></div></section>`;
+  return header()+hero+(st.season==='ee-avant'?B.paths():'')+journey+day+band+blocks(['venir','paths'])+footer()+sticky(h.cta[0],h.cta[1]);}
+
+/* JEUNES + ŁÓDŹ */
+function sundays(){const out=[];const d=new Date(TODAY);d.setHours(12,0,0,0);d.setDate(d.getDate()+((7-d.getDay())%7||7));const busy={'2027-03-21':'Semaine sainte','2027-03-29':'Pâques','2027-05-02':'Ascension','2027-08-01':'Très fréquentée'};
+  while(out.length<10){const m=d.getMonth()+1,day=d.getDate(),y=d.getFullYear();const open=(y===2026&&(m<12||day<=13))||(y===2027&&(m>1||day>=31));if(open){const iso=`${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const e=new Date(d);e.setDate(e.getDate()+7);out.push({d:new Date(d),e,tag:busy[iso]});}d.setDate(d.getDate()+7);}return out;}
+const fmt=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function heroPage(o){const D=st.dir;
+  if(D==='rencontre')return header()+`<section class="r-hero" style="min-height:580px"><img src="${o.img}" alt=""><div class="wrap"><div class="eyebrow">${o.eyebrow}</div><h1>${o.title}</h1><p class="lead">${o.lead}</p>${o.count?countdown():''}<div class="actions">${btn(o.cta)}${btn(o.cta2,'ghost')}</div></div></section>`;
+  if(D==='lumiere')return header()+`<section class="l-hero"><div class="wrap"><div class="g"><div><div class="eyebrow" style="color:var(--accent)">${o.eyebrow}</div><h1 style="margin-top:12px">${o.title.replace(/(\S+)$/,'<em>$1</em>')}</h1><p class="lead">${o.lead}</p>${o.count?`<div style="margin-top:22px">${countdown()}</div>`:''}<div class="actions">${btn(o.cta)}${btn(o.cta2,'ghost')}</div></div><div class="pic"><img class="arch" src="${o.img}" alt=""></div></div></div></section>`;
+  if(D==='mosaique')return header()+`<div class="wrap"><div class="bento" style="padding-bottom:12px"><div class="tile img w2 h2"><img src="${o.img}" alt=""><span class="k">${o.eyebrow}</span><h2>${o.title}</h2><p style="opacity:.9;max-width:440px">${o.lead}</p><div>${btn(o.cta)}</div></div>${o.tiles||''}</div></div>`;
+  if(D==='stories')return header()+storyRow(o.stories)+`<section class="s-hero" style="min-height:480px"><img src="${o.img}" alt=""><div class="t"><span class="pill">${o.eyebrow}</span><h1>${o.title}</h1><p style="opacity:.9">${o.lead}</p>${o.count?countdown():''}<div style="display:flex;gap:10px;flex-wrap:wrap">${btn(o.cta)}${btn(o.cta2,'ghost')}</div></div></section>`;
+  return header()+`<section class="c-hero"><div class="wrap"><div class="k"><span>${o.eyebrow}</span><span>${o.side}</span></div><h1>${o.word}</h1><div class="row"><p class="lead">${o.lead}</p><div style="display:flex;flex-direction:column;gap:16px">${o.count?countdown():''}<div class="actions">${btn(o.cta)}${btn(o.cta2,'ghost')}</div></div><img src="${o.img}" alt=""></div></div></section>`;}
+function pageJeunes(){const country=st.country||LANG_COUNTRY[st.lang]||'France';const r=CONTRIB[country].split('–').map(Number);const ws=sundays();const w=ws[st.week]||ws[0];
+  const hero=heroPage({img:IM.herbe,eyebrow:'Jeunes · 18-35 ans',title:'Une semaine à Taizé',word:'Une <em>semaine</em>.',side:'Toute l’année',lead:'Chaque semaine de l’année, du dimanche au dimanche. Prière, partage en petits groupes, vie simple avec des jeunes de toute l’Europe.',cta:['Je m’inscris',REG_JEUNES],cta2:['Choisir ma semaine','#semaine'],stories:['semaine','live','chant','benevoles'],
+    tiles:`<div class="tile t-blue"><span class="k">Prochaine arrivée</span><div class="big" style="font-size:52px">${fmt(ws[0].d)}</div><span>dimanche après-midi</span></div><div class="tile t-ochre"><span class="k">Une semaine</span><div class="big" style="font-size:52px">${r[0]*7}–${r[1]*7} €</div><span>depuis ${country}, 15-24 ans</span></div>`});
+  const facts=st.dir==='mosaique'?'':`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="facts">${[['Dimanche → dimanche','Une semaine entière, c’est mieux. Week-end possible dès jeudi.'],['18-35 ans','Petits groupes internationaux, une réflexion biblique chaque jour.'],['Vie simple','Dortoir chauffé en hiver, ou votre tente.'],['Selon vos moyens','Contribution suggérée selon votre pays.']].map(([b,s])=>`<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>`;
+  const weeks=sec('Choisir ma semaine',null,`<div class="weeks">${ws.map((x,i)=>`<button class="week" data-week="${i}" aria-pressed="${i===st.week}"><small>${x.d.getFullYear()}</small><b>${fmt(x.d)} → ${fmt(x.e)}</b>${x.tag?`<small class="busy">${x.tag}</small>`:'<small>Places disponibles</small>'}</button>`).join('')}</div><div class="summary"><div><b>Arrivée dimanche ${fmt(w.d)}, départ dimanche ${fmt(w.e)}</b><div class="muted" style="font-size:14px">${w.tag?'Semaine très fréquentée : apportez une tente si vous le pouvez.':'Arrivée l’après-midi, départ après le petit-déjeuner.'}</div></div><a class="btn" href="${REG_JEUNES}">Je m’inscris pour cette semaine</a></div>`,'semaine');
+  const contrib=sec('Combien ça coûte ?',null,`<div class="split" style="align-items:start"><div><div class="field"><label for="country">Je viens de</label><select id="country" data-act="country">${Object.keys(CONTRIB).map(c=>`<option ${c===country?'selected':''}>${c}</option>`).join('')}</select></div><div class="calc"><div class="muted" style="font-size:14px;margin-bottom:6px">Une semaine (7 jours), 15-24 ans</div><div class="big">${r[0]*7} – ${r[1]*7} €</div><div class="muted" style="font-size:14px;margin-top:6px">${r[0]}–${r[1]} € par jour · pique-nique du retour 4 €</div></div></div><div class="muted" style="font-size:14.5px;background:var(--bg2);padding:18px;border-radius:var(--r)">La contribution couvre repas, logement et accueil. Elle tient compte du pays d’origine : chacun choisit entre le minimum et le maximum. 25-35 ans : tarif adulte si votre situation le permet.</div></div>`);
+  const acc=sec('Toutes les infos',null,[['Logement','Dortoirs (hommes et femmes séparés) ou tente. Sac de couchage et drap. En hiver, dortoirs chauffés pour tous.'],['Repas et régimes','Repas simples pris ensemble. Indiquez un régime particulier lors de l’inscription.'],['Venir à Taizé','Train jusqu’à Mâcon-Loché TGV ou Chalon-sur-Saône, puis bus.'],['Une journée type','Prière le matin, à midi et le soir ; réflexion biblique ; petits groupes ; travail ; ateliers.'],['Venir en groupe','Le responsable inscrit tout le groupe.'],['Questions fréquentes','Modifier ou annuler, arriver en retard, venir avec un ami mineur…']].map(([t,b],i)=>`<details class="acc" ${i===0?'open':''}><summary>${t}</summary><div class="body">${b}</div></details>`).join(''));
+  return hero+facts+weeks+contrib+acc+footer()+(st.dir==='stories'?tabbar():sticky('Je m’inscris',REG_JEUNES));}
+function pageLodz(){
+  const hero=heroPage({img:IM.lodzRue,eyebrow:'49e Rencontre européenne · 18-35 ans',title:'Łódź 2026-27',word:'Łódź<em>.</em>',side:'28.12.2026 → 01.01.2027',lead:'Du 28 décembre 2026 au 1er janvier 2027, des milliers de jeunes de toute l’Europe, à l’invitation des Églises de Łódź.',cta:['Je m’inscris',REG_LODZ],cta2:['Partir avec mon pays','#paths'],count:true,stories:['lodz','live','chant'],
+    tiles:`<div class="tile t-terra"><span class="k">Avant Łódź</span><div class="big" data-cd="d">${daysTo(EE)}</div><span>jours</span>${weave}</div><div class="tile t-cream" style="padding:0"><img src="${IM.lodzLogo}" alt="Logo Taizé Łódź" style="width:100%;height:100%;object-fit:cover"></div>`});
+  const prat=sec('Infos pratiques','Questions fréquentes',`<div class="facts">${[['28 déc. → 1er janv.','Arrivée le 28 ; possible dès le 26 pour aider les équipes.'],['Chez l’habitant','Familles et paroisses ; parfois en salle avec tapis de sol.'],['Contribution','Selon votre pays ; transports locaux et repas inclus.'],['À apporter','Sac de couchage, tapis de sol, vêtements chauds, tasse.']].map(([b,s])=>`<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('')}</div><p class="note">Contenu indicatif, à reprendre de « Informations préliminaires et programme ».</p>`);
+  const accueil=sec(null,null,`<div class="split"><img src="${IM.oecu}" alt="" class="${st.dir==='lumiere'?'arch':''}"><div style="display:flex;flex-direction:column;gap:14px"><div class="eyebrow">Vous habitez Łódź ?</div><h2 style="font-size:clamp(32px,5cqi,48px)">Ouvrez votre porte à deux pèlerins</h2><p class="muted">Un lit ou un bout de sol, un petit-déjeuner, et la soirée du 31 décembre ensemble.</p><a class="btn sm ghost" style="align-self:flex-start" href="#">Proposer un hébergement</a></div></div>`);
+  return hero+B.paths()+B.cites()+prat+accueil+footer()+(st.dir==='stories'?tabbar():sticky('Je m’inscris · J-'+daysTo(EE),REG_LODZ));}
+
+/* OVERLAYS */
+function overlay(){const ov=document.getElementById('ov');ov.className='ov'+(st.ov?' open':'');if(!st.ov){ov.innerHTML='';return;}
+  const cs=getComputedStyle(document.getElementById('site'));['--bg','--bg2','--ink','--sub','--mute','--line','--accent','--accent-ink','--hfont','--hweight','--htrack','--bfont','--r'].forEach(v=>ov.style.setProperty(v,cs.getPropertyValue(v)));ov.style.fontFamily=cs.fontFamily;
+  if(st.ov==='drawer'){ov.innerHTML=`<div class="scrim" data-close></div><aside class="drawer"><div class="top"><span class="logo">Taizé</span><button class="iconbtn" data-close>${I.x}</button></div>${[['Venir à Taizé',[['Jeunes 18-35','page:jeunes'],['Jeunes 15-17','#'],['Adultes et familles','#'],['Semaine de silence','#'],['Devenir bénévole','#']]],['Prier',[['En direct','play:live'],['Lecture du jour','#'],['Chants','#'],['Lettre de l’année','#']]],['Rencontres',[['Łódź 2026-27','page:lodz'],['Dans le monde','#']]],['La communauté',[['Les frères','#'],['Fraternités','#'],['Boutique','#']]]].map(([g,l])=>`<div class="grp"><b>${g}</b>${l.map(([t,u])=>`<a ${href(u)}>${t}</a>`).join('')}</div>`).join('')}<a class="btn" href="${isEE()?REG_LODZ:REG_JEUNES}">S’inscrire</a></aside>`;}
+  else if(st.ov==='search'){ov.innerHTML=`<div class="scrim" data-close></div><div class="searchbox"><div class="in">${I.search}<input id="q" placeholder="Une page, un chant, une date…" value="${st.q}" autocomplete="off"><button class="iconbtn" data-close>${I.x}</button></div><div class="res" id="res"></div></div>`;const q=document.getElementById('q');q.focus();q.addEventListener('input',e=>{st.q=e.target.value;results();});results();}
+  else if(st.ov==='lang'){ov.innerHTML=`<div class="scrim" data-close style="background:transparent"></div><div class="langmenu">${LANGS.map(([n,c])=>`<button data-act="toast" data-msg="Prototype : seule la version française est incluse">${n}<small>${c}</small></button>`).join('')}</div>`;}
+  else if(st.ov==='story'){const s=STORIES[st.story];const sl=s.slides[st.slide];ov.innerHTML=`<div class="story"><div class="inner"><img src="${sl.img}" alt=""><div class="shade"></div><div class="bars">${s.slides.map((_,i)=>`<i class="${i<st.slide?'done':i===st.slide?'cur':''}"><b></b></i>`).join('')}</div><div class="head"><span style="display:flex;gap:8px;align-items:center"><span style="width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-weight:600">T</span>${s.t}</span><button class="iconbtn" data-close style="color:#fff">${I.x}</button></div><button class="tap l" data-sprev></button><button class="tap r" data-snext></button><div class="txt"><h3>${sl.h}</h3><p>${sl.p}</p>${sl.cta?`<a class="btn" ${href(sl.cta[1])}>${sl.cta[0]}</a>`:''}</div></div></div>`;clearTimeout(window._st);window._st=setTimeout(nextSlide,5000);}}
+function results(){const q=st.q.trim().toLowerCase();const el=document.getElementById('res');if(!el)return;const list=q?SEARCH.filter(r=>(r[1]+' '+r[3]).toLowerCase().includes(q)):SEARCH.slice(0,6);
+  if(!list.length){el.innerHTML=`<div class="empty"><b>Aucun résultat pour « ${st.q.replace(/</g,'&lt;')} »</b><br><span style="font-size:14px">Essayez « inscription », « chants » ou « Łódź ».</span></div>`;return;}
+  const g={};list.forEach(r=>(g[r[0]]=g[r[0]]||[]).push(r));el.innerHTML=(q?'':'<div class="k">Suggestions</div>')+Object.entries(g).map(([k,rs])=>(q?`<div class="k">${k}</div>`:'')+rs.map(r=>`<a class="r" ${href(r[2])}>${r[0]==='Chants'?I.playS:I.arrow}<span>${r[1]}<small>${r[0]}</small></span></a>`).join('')).join('');}
+function nextSlide(){if(st.ov!=='story')return;const s=STORIES[st.story];if(st.slide<s.slides.length-1){st.slide++;overlay();}else{st.seen[st.story]=1;st.ov=null;render(true);}}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.getElementById('frame').appendChild(t);setTimeout(()=>t.remove(),2200);}
+
+/* DOSSIER */
+const go=o=>`<button class="go" data-go='${JSON.stringify(o)}'>Voir →</button>`;
+function renderDoc(){const y0=new Date('2026-01-01'),pct=(m,d)=>((new Date(2026,m-1,d)-y0)/864e5)/365*100;
+  const bands=[['ee-pendant',1,1,1,1],['ee-apres',1,2,1,15],['lettre',1,16,2,9],['paques',2,10,4,4],['ordinaire',4,5,4,30],['ete',5,1,8,31],['ordinaire',9,1,9,30],['ee-avant',10,1,12,27],['ee-pendant',12,28,12,31]].map(([id,a,b,c,d])=>{const s=SEASONS.find(x=>x.id===id);const l=pct(a,b),r=pct(c,d)+100/365;return `<div class="band" data-go='{"season":"${id}","page":"home","tab":"proto"}' style="left:${l}%;width:${r-l}%;background:${s.color}">${(r-l)>6?s.short:''}</div>`;}).join('');
+  const tp=((new Date(2026,TODAY.getMonth(),TODAY.getDate())-y0)/864e5)/365*100;
+  const D=[
+   {id:'rencontre',name:'Rencontre',f:"font-family:Inter;font-weight:800;letter-spacing:-.03em",img:IM.lodzRue,pal:['#FFFFFF','#FBF3EC','#1A1715','#E0612B'],p:'Photo plein écran, titres très forts, couleur chaude. Un bandeau « Bienvenue · Willkommen · Witajcie… » qui défile, des cartes à faire glisser au doigt.',who:'Les 18-35 ans sur téléphone : le chemin le plus direct vers l’inscription.',sym:['Twig Component <code>SeasonHero</code>','Stimulus <code>countdown</code>, <code>marquee</code>','Rails en CSS pur (scroll-snap)'],eff:'Effort : faible'},
+   {id:'lumiere',name:'Lumière',f:"font-family:Fraunces;font-weight:300;font-style:italic",img:IM.bougie,pal:['#110E0B','#1B1713','#F3ECE1','#F2B35B'],p:'Le site la nuit, à la lumière des bougies. Images en forme d’arche, prochaine prière toujours visible, une bougie à allumer pour quelqu’un.',who:'Ceux qui viennent pour prier : la prière devient la porte d’entrée.',sym:['Live Component <code>CandleCounter</code>','Stimulus <code>next-prayer</code>','Masque CSS « arche » réutilisable'],eff:'Effort : moyen'},
+   {id:'mosaique',name:'Mosaïque',f:"font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.04em",img:IM.vitrail,pal:['#F5EFE4','#1D3A6B','#C2502A','#E3A43B','#2F7F7A'],p:'Une grille de tuiles de tailles différentes, aux couleurs du vitrail et du logo de Łódź. Chaque tuile est un petit outil : compte à rebours, chant du jour, prix selon votre pays.',who:'Tout le monde : tout se voit d’un coup d’œil, et l’équipe compose l’accueil comme un puzzle.',sym:['Entité <code>Tile</code> (taille, couleur, ordre)','Un Twig Component par type de tuile','Live Component <code>ContributionTile</code>'],eff:'Effort : moyen'},
+   {id:'stories',name:'Stories',f:"font-family:'Instrument Serif'",img:IM.herbe,pal:['#FFFFFF','#F3F2F0','#111111','#FFB800'],p:'Le site se comporte comme une app : des stories en haut, un fil à aimer et partager, une barre d’onglets en bas sur téléphone.',who:'Les plus jeunes, habitués à Instagram ; idéal pour relayer ce qui se passe sur les réseaux.',sym:['Entités <code>Story</code> + <code>StorySlide</code> avec dates','Stimulus <code>story-viewer</code>','Turbo Frames pour le fil'],eff:'Effort : élevé'},
+   {id:'chemin',name:'Chemin',f:"font-family:'Instrument Serif';font-style:italic",img:IM.prairie,pal:['#F3F0EA','#141210','#2335A8','#E9E4DA'],p:'Une typographie géante et un récit qui se déroule en défilant : les cinq pas d’une semaine à Taizé, une journée heure par heure. Sobre et contemporain.',who:'Ceux qui ne connaissent pas encore Taizé : on comprend ce qu’on va vivre.',sym:['Twig Component <code>Journey</code> (étapes éditables)','Stimulus <code>scrollspy</code>','Aucune dépendance JS lourde'],eff:'Effort : faible à moyen'}];
+  document.getElementById('doc').innerHTML=`<div class="lbl">Propositions pour taize.fr · novembre 2026</div><h1>Cinq façons d’accueillir en ligne</h1><p class="intro">Le site actuel est beau et sobre. Ces cinq directions gardent la simplicité de Taizé mais font en sorte qu’un jeune Européen, sur son téléphone, comprenne en quelques secondes ce qui se passe <em>maintenant</em> et comment venir. Toutes sont réalisables avec la base Symfony actuelle.</p>
+  <div class="kpis"><div class="kpi"><b>5</b><span>directions visuelles, mêmes contenus</span></div><div class="kpi"><b>7</b><span>saisons qui changent l’accueil au fil de l’année</span></div><div class="kpi"><b>1</b><span>bouton « S’inscrire » toujours visible</span></div><div class="kpi"><b>3 → 1</b><span>clics pour arriver à l’inscription</span></div></div>
+  <h2>Les cinq directions</h2><div class="dirs">${D.map((d,i)=>`<div class="dcard"><div class="sw"><img src="${d.img}" alt=""><b style="${d.f};color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)">${d.name}</b></div><div class="t"><b>${i+1} · ${d.name}</b><div class="pal">${d.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div><p>${d.p}</p><p><b style="color:var(--c-ink)">Pour qui :</b> ${d.who}</p><ul>${d.sym.map(s=>`<li>${s}</li>`).join('')}</ul><div class="row"><span class="pill">${d.eff}</span>${go({dir:d.id,page:'home',tab:'proto'})}</div></div></div>`).join('')}</div>
+  <h2>Un accueil au rythme de l’année</h2><p class="p">Chaque saison change trois choses : l’image d’ouverture, le bouton principal et l’ordre des blocs. Les dates sont des valeurs par défaut que l’équipe peut avancer ou prolonger. Cliquez sur une bande pour la voir.</p>
+  <div class="cal"><div class="months">${['jan','fév','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'].map(m=>`<span>${m}</span>`).join('')}</div><div class="track">${bands}<div class="today-line" style="left:${tp}%"></div></div><div class="legend">${SEASONS.map(s=>`<span><i style="background:${s.color}"></i>${s.name}${s.from!=='—'?` <span style="color:var(--c-sub)">· ${s.from.split('-').reverse().join('/')} → ${s.to.split('-').reverse().join('/')}</span>`:''}</span>`).join('')}</div></div>
+  <h2>Comment le construire avec Symfony</h2><p class="p">Le site actuel utilise déjà Symfony, Tailwind et Symfony UX (Stimulus, AssetMapper). Les propositions s’appuient sur ces mêmes briques ; aucun framework JavaScript à ajouter.</p>
+  <div class="arch-sym"><div class="sym"><h3>1. Contenu (back-office)</h3><ul><li>Entité <code>Season</code> : dates, image, titre, sous-titre, bouton principal, priorité</li><li>Entité <code>Block</code> liée à la saison : type de composant, réglages, ordre (glisser-déposer)</li><li><code>Story</code> ou <code>Tile</code> selon la direction choisie</li><li>Édition dans EasyAdmin ou l’admin existant, traductions comme aujourd’hui</li></ul></div><div class="sym"><h3>2. Rendu (Twig Components)</h3><ul><li>Service <code>SeasonResolver</code> avec <code>ClockInterface</code> ; <code>?saison=…</code> pour prévisualiser</li><li>Un composant par bloc : <code>SeasonHero</code>, <code>Countdown</code>, <code>LivePrayer</code>, <code>WeekPicker</code>, <code>ContributionCalculator</code></li><li>Cache HTTP par saison et par langue</li></ul></div><div class="sym"><h3>3. Interactivité légère</h3><ul><li>Live Components : choix de la semaine, calcul de la contribution</li><li>Stimulus : compte à rebours, stories, défilement</li><li>Bandeau de langue : <code>$request->getPreferredLanguage([...])</code>, sans redirection forcée</li><li>Recherche : Turbo Frame + index simple (pages, chants)</li></ul></div></div>
+  <div class="codeblk"><span class="c">{# templates/home.html.twig — l’accueil compose les blocs de la saison active #}</span>
+<span class="k">{%</span> set season = season_resolver.current() <span class="k">%}</span>
+&lt;twig:SeasonHero :season="season" /&gt;
+<span class="k">{%</span> for block in season.blocks <span class="k">%}</span>
+    <span class="k">{{</span> component(block.component, block.props) <span class="k">}}</span>
+<span class="k">{%</span> endfor <span class="k">%}</span></div>
+  <h2>Ce que nous avons observé</h2><div class="issues">
+  <div class="issue"><span class="n">1</span><div><b>Łódź n’est pas au premier écran <span class="sev ux">Visibilité</span></b><p>La carte arrive après quatre tuiles génériques ; ni compte à rebours ni bouton d’inscription visible sans défiler, à moins d’un mois de la rencontre.</p></div></div>
+  <div class="issue"><span class="n">2</span><div><b>3 clics et un long défilement pour s’inscrire <span class="sev ux">Parcours</span></b><p>Accueil → Venir à Taizé → Jeunes (18-35) → bouton en bas d’une page d’environ 10 000 caractères.</p></div></div>
+  <div class="issue"><span class="n">3</span><div><b>Lien d’inscription Jeunes (FR) mal encodé <span class="sev bug">Bug</span></b><p>Le lien contient <code>meeting=1&amp;amp;language=fr</code> : le paramètre de langue risque de se perdre. À vérifier.</p></div></div>
+  <div class="issue"><span class="n">4</span><div><b>Liens vers un autre domaine <span class="sev bug">Bug</span></b><p>« Devenir bénévole » et « Semaine de silence » pointent vers <code>website.taize.ovh/fr/…</code>, même depuis la version anglaise.</p></div></div>
+  <div class="issue"><span class="n">5</span><div><b>Les langues changent selon la page <span class="sev ux">Europe</span></b><p>Accueil 8, Jeunes 10, Łódź 11, inscription Łódź 16 ; aucune suggestion selon la langue du navigateur.</p></div></div>
+  <div class="issue"><span class="n">6</span><div><b>Plusieurs graphies <span class="sev ux">Cohérence</span></b><p>« Lodz », « Łódź 2026 », « Łódź 2026-27 », « Łódź 2026/2027 ».</p></div></div>
+  <div class="issue"><span class="n">7</span><div><b>Menu chargé, pas de recherche <span class="sev ux">Navigation</span></b><p>Environ 60 liens dans le menu, plusieurs doublons ; aucun champ de recherche.</p></div></div>
+  <div class="issue"><span class="n">8</span><div><b>Actualités périmées <span class="sev ux">Fraîcheur</span></b><p>« Sagrada Familia » (7 novembre) encore en avant le 30 novembre.</p></div></div>
+  <div class="issue"><span class="n">9</span><div><b>Ce qui marche bien <span class="sev ok">À garder</span></b><p>Photos superbes, ton sobre, prière en direct et lecture du jour sur l’accueil, contribution déjà calculée par pays.</p></div></div></div>
+  <h2>Propositions communes</h2><div class="props">
+  <div class="prop"><span class="num">P1</span><h3>Rencontre européenne en trois temps</h3><p>Avant : compte à rebours et inscription. Pendant : direct et programme du jour. Après : merci, photos, Lettre.</p>${go({season:'ee-pendant',page:'home',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P2</span><h3>Un bouton « S’inscrire » toujours visible</h3><p>Dans l’en-tête sur ordinateur, en bas de l’écran sur téléphone ; il mène à l’inscription de la saison.</p>${go({page:'jeunes',view:'mobile',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P3</span><h3>Page Jeunes : l’essentiel d’abord</h3><ul><li>4 repères au lieu d’un long texte</li><li>Choisir sa semaine en un geste</li><li>Prix pour la semaine, pays deviné par la langue</li><li>Le reste en accordéons</li></ul>${go({page:'jeunes',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P4</span><h3>Page Łódź : deux chemins clairs</h3><p>Avec un groupe de mon pays ou inscription directe, puis les 6 cités et un appel aux familles d’accueil.</p>${go({page:'lodz',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P5</span><h3>Menu court et recherche</h3><p>4 entrées (Venir · Prier · Rencontres · Communauté), environ 20 liens, une recherche qui trouve aussi les chants (⌘K).</p>${go({page:'home',view:'mobile',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P6</span><h3>La langue du visiteur</h3><p>Un bandeau discret dans sa langue et le même choix de langues partout.</p>${go({page:'home',lang:'de',tab:'proto'})}</div>
+  <div class="prop"><span class="num">P7</span><h3>Corrections rapides</h3><ul><li>Encodage du lien d’inscription Jeunes</li><li>Liens <code>website.taize.ovh</code></li><li>Une seule graphie : « Łódź 2026-27 »</li><li>Date de fin d’affichage des actualités</li></ul></div></div>
+  <div class="keep"><b style="color:var(--c-ink)">Ce qui ne change pas.</b> Les photos de la communauté, la sobriété, la prière au centre, les textes existants. Il s’agit de réorganiser et de rendre vivant, pas de transformer Taizé en site d’événementiel.</div>
+  <p style="font-size:12.5px;color:var(--c-sub);margin-top:30px">Prototype jetable fait à partir des pages publiques de taize.fr consultées le 30 novembre 2026. Photos et textes © Taizé, chargés depuis www.taize.fr. Compteurs (bougies, j’aime) et programmes marqués « exemple » sont fictifs.</p>`;}
+
+/* RENDER + EVENTS */
+const HOMES={rencontre:homeRencontre,lumiere:homeLumiere,mosaique:homeMosaique,stories:homeStories,chemin:homeChemin};
+const sc=()=>document.getElementById('scroller');
+function render(keep){save();const proto=st.tab==='proto';
+  document.getElementById('view-proto').classList.toggle('hidden',!proto);document.getElementById('view-props').classList.toggle('hidden',proto);
+  document.getElementById('tab-proto').setAttribute('aria-pressed',proto);document.getElementById('tab-props').setAttribute('aria-pressed',!proto);document.getElementById('bar').classList.toggle('hidden',!proto);
+  if(!proto){renderDoc();return;}
+  document.getElementById('stage').className='stage '+st.view;
+  const y=st.view==='mobile'?sc().scrollTop:window.scrollY;
+  const site=document.getElementById('site');site.dataset.dir=st.dir;
+  site.innerHTML=langBanner()+(st.page==='home'?HOMES[st.dir]():st.page==='jeunes'?pageJeunes():pageLodz());
+  document.getElementById('seg-dir').innerHTML=DIRS.map(d=>`<button data-v="${d.id}" aria-pressed="${d.id===st.dir}">${d.n} · ${d.name}</button>`).join('');
+  document.querySelectorAll('#seg-view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+  document.getElementById('sel-season').value=st.season;document.getElementById('sel-page').value=st.page;document.getElementById('sel-lang').value=st.lang;
+  overlay();
+  if(keep){if(st.view==='mobile')sc().scrollTop=y;else window.scrollTo(0,y);}else{sc().scrollTop=0;if(st.view!=='mobile')window.scrollTo(0,0);}
+  spy();hdr();}
+function spy(){if(window._io)window._io.disconnect();const steps=document.querySelectorAll('.step');if(!steps.length)return;
+  window._io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;steps.forEach(s=>s.classList.toggle('on',s===e.target));const p=document.getElementById('pinimg');if(p&&p.getAttribute('src')!==e.target.dataset.img){p.style.opacity=0;setTimeout(()=>{p.src=e.target.dataset.img;p.style.opacity=1;},200);}}),{root:st.view==='mobile'?sc():null,rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>window._io.observe(s));}
+function hdr(){if(st.dir!=='rencontre')return;const h=document.querySelector('.site .hdr'),hero=document.querySelector('.r-hero');if(!h||!hero)return;const y=st.view==='mobile'?sc().scrollTop:window.scrollY;h.classList.toggle('solid',y>hero.offsetHeight-70);}
+function playLive(){st.playing.live=true;st.ov=null;let el=document.getElementById('live');if(!el){if(st.page!=='home'||st.dir==='mosaique'||st.dir==='stories'){st.page='home';}render();el=document.getElementById('live');}else render(true);el=document.getElementById('live');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});else toast('Prototype : le direct s’ouvrirait ici');}
+
+document.getElementById('sel-season').innerHTML=SEASONS.map(s=>`<option value="${s.id}">${s.name}${s.id===AUTO?' · aujourd’hui':''}</option>`).join('');
+document.getElementById('seg-dir').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st.dir=v;st.ov=null;render();}});
+document.getElementById('seg-view').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){st.view=v;render();}});
+document.getElementById('sel-season').onchange=e=>{st.season=e.target.value;st.page='home';render();};
+document.getElementById('sel-page').onchange=e=>{st.page=e.target.value;render();};
+document.getElementById('sel-lang').onchange=e=>{st.lang=e.target.value;st.bannerClosed=false;st.country=null;render(true);};
+document.getElementById('tab-proto').onclick=()=>{st.tab='proto';render();};
+document.getElementById('tab-props').onclick=()=>{st.tab='props';render();window.scrollTo(0,0);};
+document.addEventListener('click',e=>{const t=e.target;
+  const g=t.closest('[data-go]');if(g){Object.assign(st,JSON.parse(g.dataset.go));st.ov=null;render();window.scrollTo(0,0);return;}
+  if(!t.closest('#frame'))return;
+  const pl=t.closest('[data-play-link]');if(pl){e.preventDefault();playLive();return;}
+  const p=t.closest('[data-page]');if(p){e.preventDefault();clearTimeout(window._st);st.page=p.dataset.page;st.ov=null;render();return;}
+  if(t.closest('[data-close]')){e.preventDefault();st.ov=null;clearTimeout(window._st);overlay();return;}
+  const ob=t.closest('[data-ov]');if(ob){e.preventDefault();st.ov=ob.dataset.ov;st.q='';overlay();return;}
+  const sb=t.closest('[data-story]');if(sb){st.ov='story';st.story=sb.dataset.story;st.slide=0;overlay();return;}
+  if(t.closest('[data-snext]')){clearTimeout(window._st);nextSlide();return;}
+  if(t.closest('[data-sprev]')){clearTimeout(window._st);st.slide=Math.max(0,st.slide-1);overlay();return;}
+  const py=t.closest('[data-play]');if(py){const id=py.dataset.play;st.playing[id]=!st.playing[id];render(true);return;}
+  const wk=t.closest('[data-week]');if(wk){const wl=document.querySelector('.weeks').scrollLeft;st.week=+wk.dataset.week;render(true);document.querySelector('.weeks').scrollLeft=wl;return;}
+  const cc=t.closest('[data-country]');if(cc){st.country=cc.dataset.country;render(true);return;}
+  const lk=t.closest('[data-like]');if(lk){st.liked[lk.dataset.like]=!st.liked[lk.dataset.like];render(true);return;}
+  const ac=t.closest('[data-act]');if(ac){const a=ac.dataset.act;if(a==='closeBanner'){st.bannerClosed=true;render(true);return;}if(a==='light'){st.lit=true;st.candles++;render(true);return;}if(a==='toast'){e.preventDefault();st.ov=null;overlay();toast(ac.dataset.msg);return;}}
+  const a=t.closest('a[href^="#"]');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);st.ov=null;overlay();if(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  const x=t.closest('a[href^="http"]');if(x){e.preventDefault();window.open(x.href,'_blank','noopener');}});
+document.addEventListener('change',e=>{if(e.target.dataset.act==='country'){st.country=e.target.value;render(true);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.ov){st.ov=null;overlay();}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();st.tab='proto';st.ov='search';st.q='';overlay();}});
+document.getElementById('scroller').addEventListener('scroll',hdr);window.addEventListener('scroll',hdr);
+setInterval(()=>{const ms=Math.max(0,EE-new Date());const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60};document.querySelectorAll('[data-cd]').forEach(el=>el.textContent=v[el.dataset.cd]);},15000);
+render();
+</script>
+</body>
+</html>
