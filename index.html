@@ -30,6 +30,8 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}img{display:blo
 .seg{display:flex;background:#2E2B27;border:1px solid #47423B;border-radius:8px;padding:2px}
 .seg button{border:0;background:transparent;color:#CFC9BE;padding:5px 10px;border-radius:6px;font-size:13px}
 .seg button[aria-pressed=true]{background:#fff;color:#1F1D1A}
+.tabs2 button[aria-pressed=true]{background:#E0612B;color:#fff}
+.bar.docmode .ctl{display:none!important}
 
 /* ===== SITE (commun) ===== */
 .site{container-type:inline-size;position:relative;min-height:100%;
@@ -370,15 +372,14 @@ details.acc .body{padding:0 0 16px;color:var(--sub);display:flex;flex-direction:
 </style>
 </head>
 <body>
-<div class="topbar"><b>taize.fr</b><small>prototype · 2 propositions</small>
-  <div class="tabs"><button data-tab="A">A · Évolution</button><button data-tab="B">B · Trois portes</button><button data-tab="doc">Propositions</button></div></div>
 <div id="view-proto"><div class="stage mobile" id="stage"><div class="frame" id="frame"><div class="scroller" id="scroller"><div class="site" id="site"></div></div><div class="ov" id="ov"></div></div></div></div>
 <div id="view-doc" class="hidden docwrap"><div class="doc" id="doc"></div></div>
 <div class="bar" id="bar">
-  <label>Page <select id="sel-page"></select></label>
-  <label id="lbl-season">Saison <select id="sel-season"></select></label>
-  <label>Langue du visiteur <select id="sel-lang"><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="it">Italiano</option><option value="es">Español</option><option value="en">English</option></select></label>
-  <label>Vue <div class="seg" id="seg-view"><button data-v="mobile">Mobile</button><button data-v="desktop">Ordinateur</button></div></label>
+  <label>Voir <div class="seg tabs2"><button data-tab="A">A · Évolution</button><button data-tab="B">B · Trois portes</button><button data-tab="doc">Propositions</button></div></label>
+  <label class="ctl">Page <select id="sel-page"></select></label>
+  <label id="lbl-season" class="ctl">Saison <select id="sel-season"></select></label>
+  <label class="ctl">Langue du visiteur <select id="sel-lang"><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="it">Italiano</option><option value="es">Español</option><option value="en">English</option></select></label>
+  <label class="ctl">Vue <div class="seg" id="seg-view"><button data-v="mobile">Mobile</button><button data-v="desktop">Ordinateur</button></div></label>
 </div>
 <script>
 /* ================= CONTENUS RÉELS DE TAIZE.FR ================= */
@@ -665,8 +666,8 @@ const ALIAS={A:{venir:'accueil'},B:{accueil:'venir'}};
 const sc=()=>document.getElementById('scroller');
 function render(keep){if(st.tab!=='doc'){st.page=(ALIAS[st.tab]||{})[st.page]||st.page;}save();
  const proto=st.tab!=='doc';
- document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
- document.getElementById('view-proto').classList.toggle('hidden',!proto);document.getElementById('view-doc').classList.toggle('hidden',proto);document.getElementById('bar').classList.toggle('hidden',!proto);
+ document.querySelectorAll('.tabs2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
+ document.getElementById('view-proto').classList.toggle('hidden',!proto);document.getElementById('view-doc').classList.toggle('hidden',proto);document.getElementById('bar').classList.toggle('docmode',!proto);
  if(!proto){renderDoc();return;}
  document.getElementById('sel-page').innerHTML=LABELS[st.tab].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  document.getElementById('lbl-season').classList.toggle('hidden',st.tab!=='B');
@@ -685,7 +686,7 @@ function hdr(){const h=document.querySelector('.site .b-hdr');if(!h)return;const
 function tocSpy(){if(window._ts)window._ts.disconnect();const secs=document.querySelectorAll('.psec');if(!secs.length)return;window._ts=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('[data-toc]').forEach(a=>a.classList.toggle('on',a.dataset.toc===e.target.id));}),{root:st.view==='mobile'?sc():null,rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>window._ts.observe(s));}
 function goPage(p,a){st.page=p;st.anchor=a||null;st.ov=null;st.mega=null;render();}
 document.getElementById('sel-season').innerHTML=SEASONS.map(s=>`<option value="${s.id}">${s.name}${s.id===AUTO?' · aujourd’hui':''}</option>`).join('');
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.mega=null;st.ov=null;render();window.scrollTo(0,0);});
+document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.mega=null;st.ov=null;render();window.scrollTo(0,0);});
 document.getElementById('seg-view').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){st.view=v;render();}};
 document.getElementById('sel-page').onchange=e=>goPage(e.target.value);
 document.getElementById('sel-season').onchange=e=>{st.season=e.target.value;goPage('home');};
