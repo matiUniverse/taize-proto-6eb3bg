@@ -543,6 +543,7 @@ img.tall{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 .r-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-out forwards}
 .r-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,20,8,.78),rgba(38,20,8,.2))}
 .r-hero .wrap{position:relative;z-index:2;width:100%;padding-top:30px;padding-bottom:110px}
+.r-hero.page .wrap{padding-bottom:40px}
 .r-hero h1{font-size:clamp(44px,8.5cqi,88px);line-height:.95;margin:10px 0 16px;max-width:820px}
 .r-verse{font-family:Poppins,sans-serif;font-size:clamp(22px,3cqi,30px);line-height:1.2;max-width:640px;opacity:.95}
 .r-verse span{display:block;font:500 13px 'Open Sans',sans-serif;opacity:.75;margin-top:6px}
@@ -983,7 +984,7 @@ function artP(k){const a=ART[k];const more=moreSibs(k);return headerP()+`<sectio
    OPTION 2 · RENDEZ-VOUS  (inspirée des JMJ Séoul 2027 et de Hillsong)
    ===================================================================== */
 function headerR(){return `<div class="r-sis"><div class="wrap"><a href="#" data-page="home" class="on">Taizé</a><a ${L('/fr/lodz-2026-27')}>Łódź 2026-27</a><a ${L('/fr/prieres-et-reflexions#prieres-en-direct')}>En direct</a><a ${L('/fr/ressources-multimedia')}>Multimédia</a><a ${L('https://shop.taize.fr')}>Boutique</a></div></div><header class="r-hdr"><div class="wrap"><a class="r-badge" href="#" data-page="home"><img src="${favUri()}" alt=""><span>Taizé</span></a><nav class="r-nav">${NAV6.slice(1).map(([p,t])=>`<a href="#" data-page="${p}" class="${curMain()===p?'on':''}">${t}</a>`).join('')}</nav><div class="right"><a class="btn sm r-cta" ${L(isEE()?'/fr/inscription-lodz':REG)}>S’inscrire</a><button class="iconbtn" data-ov="search" aria-label="Rechercher">${I.search}</button><button class="iconbtn" data-ov="lang">${I.globe}</button><button class="iconbtn" data-ov="fs" aria-label="Menu">${I.menu}</button></div></div></header>`;}
-const wave=(c='#fff')=>`<svg class="r-wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C 240 130 480 10 720 50 C 960 90 1200 120 1440 40 L1440 120 L0 120 Z" fill="${c}"/></svg>`;
+const wave=()=>''; /* plus de vague : l’image d’ouverture se termine droite */
 const rail=()=>`<div class="r-rail">${SOCIAL.slice(0,4).map(([t,u])=>`<a ${L(u)} title="${t}">${t[0]}</a>`).join('')}</div>`;
 function footerR(){return `<footer class="r-ftr"><div class="wrap"><div><span class="r-badge"><img src="${favUri()}" alt=""><span>Taizé</span></span><p>+33 (0)3 85 50 30 02 · rencontres@taize.fr</p></div><div class="links2">${NAV6.slice(1).map(([p,t])=>`<a href="#" data-page="${p}">${t}</a>`).join('')}${UTIL.map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</div><div class="base"><span>© Taizé · <a ${L(MORE[2][1])}>Copyright</a></span><button data-ov="fs" class="more" style="border:0;background:none">Plan du site ${I.arrow}</button></div></div></footer>`;}
 function homeR(){const h=H[st.season];
