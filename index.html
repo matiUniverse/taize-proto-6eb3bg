@@ -719,6 +719,43 @@ img.tall{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 .site .logo,.site .d-logo{font-weight:600;letter-spacing:-.01em}
 .d3-head h2{font-weight:600}
 
+
+/* Moins « gabarit » : pas de pastilles, pas de numéros, pas d’effets ; Poppins léger comme taize.fr */
+.site[data-v^=D] .stag,.site[data-v^=D] .b-sec-h .num,.site[data-v^=D] .door .n,.site[data-v^=D] .d2-top .n,.site[data-v^=D] .d3-head .n,.site[data-v^=D] .door .arr{display:none}
+.site[data-v^=D] .eyebrow{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--sub)}
+.site[data-v^=D] .d-hero .eyebrow,.site[data-v^=D] .r-hero .eyebrow{color:rgba(255,255,255,.85)!important}
+.site[data-v^=D] h1,.site[data-v^=D] h2,.site[data-v^=D] h3{font-weight:500;letter-spacing:-.01em}
+.site[data-v^=D] .d-hero h1{font-size:clamp(38px,6.4cqi,68px);line-height:1.05}
+.site[data-v^=D] .r-hero h1{font-size:clamp(34px,5.6cqi,60px);line-height:1.05}
+.site[data-v^=D] .d-hero > img,.site[data-v^=D] .r-hero > img{animation:none}
+.site[data-v^=D] .d-hero::after{background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.site[data-v^=D] .r-hero::after{background:linear-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.site[data-v^=D] .btn{border-radius:4px;font-weight:500}
+.site[data-v^=D] .d-menu{background:none;border-radius:4px;padding:8px 10px}
+.site[data-v^=D] .count{gap:18px;margin-top:14px}
+.site[data-v^=D] .count div{background:none!important;backdrop-filter:none!important;border:0!important;padding:0;min-width:0;text-align:left}
+.site[data-v^=D] .count b{font-size:22px;font-weight:500;display:inline}.site[data-v^=D] .count small{text-transform:none;letter-spacing:0;font-size:14px;margin-left:4px}
+.site[data-v^=D] .d2-door{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
+.site[data-v^=D] .d2{margin-top:0;padding-top:28px}
+.site[data-v^=D] .d2-top{background:linear-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,.5)),var(--img) center/cover}
+.site[data-v^=D] .d2-chips a,.site[data-v^=D] .chips button,.site[data-v^=D] .profiles button,.site[data-v^=D] .dn a,.site[data-v^=D] .planbtn{border-radius:4px}
+.site[data-v^=D] .d2-livebadge{border-radius:4px}
+.site[data-v^=D] .d-now .grid > a,.site[data-v^=D] .versebox,.site[data-v^=D] .prof,.site[data-v^=D] .card .ph,.site[data-v^=D] .countries a,.site[data-v^=D] .notes > div,.site[data-v^=D] .steps3 > div,.site[data-v^=D] .crafts a,.site[data-v^=D] .letter > img,.site[data-v^=D] img.tall,.site[data-v^=D] .qband,.site[data-v^=D] .silence,.site[data-v^=D] .r-card{border-radius:6px}
+.site[data-v^=D] .d-now-h{font-size:26px;margin:0 0 16px}
+.site[data-v^=D] .doors:hover .door,.site[data-v^=D] .doors .door:hover{flex:1}
+.site[data-v^=D] .door::after{background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.site[data-v^=D] .door h2{font-size:clamp(28px,3.6cqi,40px)}
+.site[data-v^=D] .door img{transition:none}
+.site[data-v^=D] .door:hover h2{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.site[data-v^=D] .d3-head h2{font-size:clamp(28px,3.8cqi,44px)}
+.site[data-v^=D] .d3-head .arr{border-radius:4px;width:34px;height:34px;font-size:18px}
+.site[data-v^=D] .d3-items a:not(.btn){border-radius:4px;backdrop-filter:none;background:rgba(0,0,0,.35)}
+.site[data-v^=D] .leadq{font-weight:300;font-size:clamp(20px,2.4cqi,24px);line-height:1.5}
+.site[data-v^=D] .b-sec{padding:44px 0}
+.site[data-v^=D] .b-sec-h h2{font-size:clamp(26px,3.6cqi,36px)}
+.site.enter > *{animation:none}
+.credit{position:absolute;right:12px;bottom:8px;z-index:3;font-size:11px;color:rgba(255,255,255,.75)}
+
 /* ===== DOSSIER (neutre, graphique) ===== */
 .docwrap{background:#F4F4F2;min-height:100vh}
 .doc{max-width:1040px;margin:0 auto;padding:36px 20px 70px;font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:#222}
@@ -848,13 +885,13 @@ const SEASONS=[{id:'ee-avant',name:'Rencontre européenne · avant',from:'10-01'
 const md=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function seasonFor(d){const k=md(d);for(const s of SEASONS){if(s.from==='—')continue;if(s.from<=s.to?(k>=s.from&&k<=s.to):(k>=s.from||k<=s.to))return s.id;}return 'ordinaire';}
 const AUTO=seasonFor(TODAY);
-const H={'ee-avant':{img:IM.lodzRue,eyebrow:'Łódź · 28 déc. 2026 – 1er janv. 2027',title:'Rendez-vous à Łódź',lead:'La 49e Rencontre européenne des jeunes, accueillis par les familles et les Églises de Łódź.',cta:['Je m’inscris','/fr/inscription-lodz'],cta2:['La rencontre','page:monde#rencontres-europeennes'],count:1},
- 'ee-pendant':{img:IM.priere,eyebrow:'En direct de Łódź',title:'Ce soir, prions ensemble',lead:'Pendant la rencontre, les prières sont retransmises depuis Łódź.',cta:['Regarder','page:prieres#prieres-en-direct'],cta2:['Le programme','/fr/informations-preliminaires-et-programme']},
- 'ee-apres':{img:aimg('a-travers-le-monde'),eyebrow:'Łódź 2026-27',title:'Merci, Łódź',lead:'Revivez la rencontre et découvrez la Lettre pour l’année qui commence.',cta:['Lire la Lettre','/fr/que-cherchez-vous'],cta2:['Ressources multimédia','/fr/ressources-multimedia']},
+const H={'ee-avant':{img:IM.lodzRue,eyebrow:'Łódź · 28 déc. 2026 – 1er janv. 2027',title:'Rendez-vous à Łódź',lead:'La 49e Rencontre européenne des jeunes se tiendra à Łódź, en Pologne, du 28 décembre 2026 au 1er janvier 2027.',cta:['Je m’inscris','/fr/inscription-lodz'],cta2:['La rencontre','page:monde#rencontres-europeennes'],count:1},
+ 'ee-pendant':{img:IM.priere,eyebrow:'En direct de Łódź',title:'En direct de Łódź',lead:'Pendant la rencontre, les prières du soir sont retransmises depuis Łódź.',cta:['Regarder','page:prieres#prieres-en-direct'],cta2:['Le programme','/fr/informations-preliminaires-et-programme']},
+ 'ee-apres':{img:aimg('a-travers-le-monde'),eyebrow:'Łódź 2026-27',title:'Merci, Łódź',lead:'La Lettre de l’année est publiée pendant la rencontre. Photos et vidéos sont dans les ressources multimédia.',cta:['Lire la Lettre','/fr/que-cherchez-vous'],cta2:['Ressources multimédia','/fr/ressources-multimedia']},
  'lettre':{img:IM.vitrail,eyebrow:'Lettre 2026 · frère Matthew',title:'Que cherchez-vous ?',lead:'« Que cherchez-vous ? » Ce sont les premières paroles de Jésus dans l’Évangile de Jean.',cta:['Lire la Lettre','/fr/que-cherchez-vous'],cta2:['Pour les groupes','/fr/que-cherches-tu']},
- 'paques':{img:IM.priere,eyebrow:'Semaine sainte · 21 – 29 mars 2027',title:'Pâques à Taizé',lead:'Les semaines les plus fréquentées de l’année. Inscrivez-vous tôt et apportez une tente si vous le pouvez.',cta:['Je m’inscris',REG],cta2:['Les chants','page:prieres#les-chants']},
- 'ete':{img:IM.herbe,eyebrow:'Du dimanche au dimanche',title:'Cet été, une semaine à Taizé',lead:'Prière, partage en petits groupes, vie simple avec des jeunes de tout le continent.',cta:['Choisir ma semaine','page:jeunes'],cta2:['Devenir bénévole','page:accueil#devenir-benevole']},
- 'ordinaire':{img:IM.bougie,eyebrow:'Communauté œcuménique de Taizé',title:'Venez et voyez',lead:'Une communauté de frères de différentes Églises qui accueille chaque semaine des jeunes du monde entier.',cta:['Venir à Taizé','page:accueil'],cta2:['Prier avec nous','page:prieres']}};
+ 'paques':{img:IM.priere,eyebrow:'Semaine sainte · 21 – 29 mars 2027',title:'Pâques à Taizé',lead:'En 2027, la Semaine sainte va du dimanche 21 mars au lundi 29 mars. Merci d’apporter une tente si vous le pouvez.',cta:['Je m’inscris',REG],cta2:['Les chants','page:prieres#les-chants']},
+ 'ete':{img:IM.herbe,eyebrow:'Du dimanche au dimanche',title:'Une semaine à Taizé cet été',lead:'Les jeunes de 18 à 35 ans sont accueillis chaque semaine, du dimanche au dimanche.',cta:['Choisir ma semaine','page:jeunes'],cta2:['Devenir bénévole','page:accueil#devenir-benevole']},
+ 'ordinaire':{img:IM.bougie,eyebrow:'Communauté œcuménique de Taizé',title:'Venez et voyez',lead:'La communauté de Taizé rassemble autour de quatre-vingts frères, de diverses origines ecclésiales et de près de trente pays.',cta:['Venir à Taizé','page:accueil'],cta2:['Prier avec nous','page:prieres']}};
 /* photo d’ouverture des pages « porte » selon la saison (version B) */
 const DOORIMG={accueil:s=>s==='ete'?IM.herbe:s==='paques'?aimg('familles'):s.startsWith('ee')?aimg('adultes'):IM.herbe2,prieres:s=>s==='paques'||s==='ee-pendant'?IM.priere:s==='lettre'?IM.vitrail:IM.bougie,communaute:()=>IM.eglise,monde:s=>s.startsWith('ee')?IM.lodzRue:aimg('a-travers-le-monde'),actus:()=>IM.ukraine,jeunes:s=>s==='ete'?IM.herbe:IM.herbe2};
 function nextLive(){const d=new Date(TODAY);let k=(6-d.getDay()+7)%7;if(k===0&&d.getHours()>=21)k=7;d.setDate(d.getDate()+k);return k===0?'ce soir, 20 h 30':'samedi '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+', 20 h 30';}
@@ -1001,7 +1038,7 @@ function compassR(door,here){const secs=pageList(door);const nav=MENU.find(n=>n.
 const ftrX=()=>st.tab.startsWith('D')?footerD():ftrX();
 const heroR=(img,eb,t,p,cta)=>(st.tab.startsWith('D')?headerD():headerR())+`<section class="r-hero page"><img src="${img}" alt=""><div class="wrap">${seasonTag()}<div class="eyebrow" style="color:#FFE3A1;margin-top:10px">${eb}</div><h1>${t}</h1><p class="r-lead">${p}</p>${cta?`<div class="actions">${btn(cta)}</div>`:''}</div>${wave()}</section>`;
 const bsecsR=list=>list.map(([id,t,f],i)=>`<section class="b-sec ${i%2?'r-alt':''}" id="${id}"><div class="wrap"><div class="b-sec-h"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${t}</h2></div>${typeof f==='function'?f():BLK[f]()}</div></section>`).join('');
-function pageR(key){const [t,i,lead]=PAGEINFO[key];return heroR(key==='communaute'?IM.eglise:DOORIMG[key](st.season),'taize.fr',t,lead,key==='accueil'?['S’inscrire',REG]:null)+compassR(key)+bsecsR(pageList(key))+ftrX();}
+function pageR(key){const [t,i,lead]=PAGEINFO[key];return heroR(key==='communaute'?IM.eglise:DOORIMG[key](st.season),'',t,lead,key==='accueil'?['S’inscrire',REG]:null)+compassR(key)+bsecsR(pageList(key))+ftrX();}
 function jeunesR(){return heroR(DOORIMG.jeunes(st.season),'Venir · 18-35 ans','Une semaine à Taizé','Chaque semaine de l’année, du dimanche au dimanche.',['S’inscrire',REG])+compassR('accueil','Jeunes (18-35)')+bsecsR(jeunesList().slice(1))+ftrX()+`<div class="sticky-cta">${btn(['S’inscrire',REG])}</div>`;}
 function artR(k){const a=ART[k];const P=parentOf(k);const door=P.n.p==='home'?'actus':P.n.p;const more=moreSibs(k);
  return heroR(aimg(k)||PAGEINFO[door][1],P.group[0],a.t,'',null)+compassR(door,a.t)+`<section class="b-sec"><div class="wrap"><article class="art b">${artBody(k)}<p class="note"><a href="${T}/fr/${k}" target="_blank" rel="noopener">Page complète sur taize.fr ${I.ext}</a></p></article></div></section>`+(more.length?`<section class="b-sec r-alt"><div class="wrap"><div class="b-sec-h"><h2>À découvrir aussi</h2></div><div class="grid g3">${more.map(([t,u])=>cardA(u.slice(4))).join('')}</div></div></section>`:'')+ftrX();}
@@ -1033,9 +1070,9 @@ function artM(k){const a=ART[k];const P=parentOf(k);const door=P.n.p==='home'?'a
    ===================================================================== */
 function headerD(){return `<header class="d-hdr"><div class="wrap"><a class="d-logo" href="#" data-page="home"><img src="${favUri()}" alt=""><span>Taizé</span></a><div class="right"><button class="iconbtn" data-ov="search" aria-label="Rechercher">${I.search}</button><button class="iconbtn" data-ov="lang">${I.globe} FR</button><a class="btn sm d-cta" ${L(isEE()?'/fr/inscription-lodz':REG)}>S’inscrire</a><button class="d-menu" data-ov="fs">${I.menu} Menu</button></div></div></header>`;}
 function footerD(){return `<footer class="d-ftr"><div class="wrap"><span class="d-logo sm"><img src="${favUri()}" alt=""><span>Taizé</span></span><button data-ov="fs">Plan du site</button><a href="mailto:rencontres@taize.fr">Contact</a><a ${L('/fr/horaires-des-prieres-a-taize')}>Horaires des prières</a><a ${L('/fr/protection-des-personnes')}>Protection des personnes</a><a ${L('https://shop.taize.fr')}>Boutique</a><span class="sp">${SOCIAL.slice(0,3).map(([t,u])=>`<a ${L(u)}>${t}</a>`).join('')}</span></div></footer>`;}
-const DOORS3=[['accueil','Venir','Une semaine, un week-end, une journée.'],['prieres','Prier','Chaque jour, avec la communauté.'],['communaute','La communauté','Les frères, leur histoire, leur travail.']];
-const heroD=(full)=>{const h=H[st.season];return `<section class="d-hero ${full?'full':''}"><img src="${h.img}" alt=""><div class="wrap">${seasonTag()}<div class="eyebrow" style="color:#FFD9BF;margin-top:10px">${h.eyebrow}</div><h1>${h.title}</h1><p class="lead">${h.lead}</p>${h.count?countdown():''}<div class="actions">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div></section>`;};
-const nowStrip=()=>`<section class="d-now"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">En ce moment</div><div class="grid g3">
+const DOORS3=[['accueil','Venir à Taizé','Jeunes, adultes, familles, visiteurs d’un jour.'],['prieres','Prier','La lecture du jour, les chants, la prière du samedi en direct.'],['communaute','La communauté','Autour de quatre-vingts frères, de près de trente pays.']];
+const heroD=(full)=>{const h=H[st.season];return `<section class="d-hero ${full?'full':''}"><img src="${h.img}" alt=""><span class="credit">© Taizé</span><div class="wrap">${seasonTag()}<div class="eyebrow" style="color:#FFD9BF;margin-top:10px">${h.eyebrow}</div><h1>${h.title}</h1><p class="lead">${h.lead}</p>${h.count?countdown():''}<div class="actions">${btn(h.cta)}${btn(h.cta2,'ghost')}</div></div></section>`;};
+const nowStrip=()=>`<section class="d-now"><div class="wrap"><h2 class="d-now-h">Cette semaine</h2><div class="grid g3">
  <a href="#" data-page="prieres" data-anchor="prieres-en-direct"><span class="eyebrow">Prière en direct</span><h3>${nextLive().replace(/^./,c=>c.toUpperCase())}</h3><span class="muted">Chaque samedi soir depuis Taizé</span></a>
  <a href="#" data-page="prieres" data-anchor="lecture-biblique-quotidienne"><span class="eyebrow">Lecture du jour</span><p class="verse" style="font-size:22px">« Jésus vit Simon et André… »</p></a>
  <a href="#" data-page="monde" data-anchor="rencontres-europeennes"><span class="eyebrow">Rencontres</span><h3>${isEE()?`Łódź dans ${daysTo(EE)} jours`:'Łódź 2026-27'}</h3><span class="muted">et à travers le monde</span></a></div></div></section>`;
